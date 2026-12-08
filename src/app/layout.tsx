@@ -26,7 +26,8 @@ export const metadata: Metadata = {
   description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
   icons: {
     icon: "/brand/icon.png",
-    apple: "/brand/icon.png",
+    // Full-bleed square: iOS rounds the corners itself (transparent ones turn black).
+    apple: "/brand/apple-icon.png",
   },
   openGraph: {
     title: "VatFlow",

@@ -85,7 +85,7 @@ export default function LoginPage() {
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5">
             <div className="relative h-10 w-10 flex-none">
-              <Image src="/brand/mark.png" alt="VatFlow" fill sizes="40px" className="object-contain" />
+              <Image src="/brand/logo.png" alt="VatFlow" fill sizes="40px" className="object-contain" />
             </div>
             <div>
               <div className="font-heading text-lg font-bold leading-none">VatFlow</div>

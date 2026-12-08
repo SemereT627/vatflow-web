@@ -26,7 +26,7 @@ export function MobileNav({
     <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 md:hidden">
       <div className="flex items-center gap-2.5">
         <div className="relative h-8 w-8 flex-none">
-          <Image src="/brand/mark.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
+          <Image src="/brand/logo.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
         </div>
         <div className="font-heading text-base font-bold leading-none">VatFlow</div>
       </div>
@@ -47,7 +47,7 @@ export function MobileNav({
           <div className="flex h-full flex-col gap-4">
             <div className="flex items-center gap-2.5 px-1 pt-1">
               <div className="relative h-8 w-8 flex-none">
-                <Image src="/brand/mark.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
+                <Image src="/brand/logo.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
               </div>
               <div>
                 <div className="font-heading text-base font-bold leading-none">VatFlow</div>
