@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ChevronsUpDown, LogOut, Moon, Settings, Sun, UserRound } from "lucide-react";
+import { ChevronsUpDown, LogOut, Settings, UserRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -94,7 +94,6 @@ export function UserMenu({
             Shop settings
           </DropdownMenuItem>
         )}
-        <ThemeItem />
         <div className="my-1 h-px bg-line" role="separator" />
         <DropdownMenuItem variant="destructive" onSelect={signOut}>
           <LogOut />
@@ -102,27 +101,5 @@ export function UserMenu({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-}
-
-/** Light/dark switch, saved in localStorage (read by the script in app/layout.tsx).
- * Only mounted while the menu is open, so reading the DOM here never runs on the server. */
-function ThemeItem() {
-  const light = document.documentElement.dataset.theme === "light";
-
-  function toggle() {
-    const next = light ? "dark" : "light";
-    if (next === "light") document.documentElement.dataset.theme = "light";
-    else delete document.documentElement.dataset.theme;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  }
-
-  return (
-    <DropdownMenuItem onSelect={toggle}>
-      {light ? <Moon /> : <Sun />}
-      {light ? "Dark theme" : "Light theme"}
-    </DropdownMenuItem>
   );
 }

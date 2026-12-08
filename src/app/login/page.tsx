@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Eye, EyeOff, Loader2, Receipt, TrendingUp, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { MfaStep } from "@/components/mfa-step";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -79,7 +80,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-background lg:grid-cols-2">
+    <div className="relative grid min-h-screen bg-background lg:grid-cols-2">
+      <div className="absolute top-4 right-4 z-10 sm:top-6 sm:right-6">
+        <ThemeToggle />
+      </div>
       {/* Form column */}
       <div className="flex items-center justify-center px-6 py-12 sm:px-10">
         <div className="w-full max-w-sm">
