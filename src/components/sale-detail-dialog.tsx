@@ -217,7 +217,7 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
             rows={3}
             autoFocus
             placeholder="e.g. Quantity on line 2 should be 12.5 m², not 125"
-            className="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm outline-none focus-visible:border-brand"
+            className="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm outline-none focus-visible:border-brand-strong"
           />
         </div>
       )}

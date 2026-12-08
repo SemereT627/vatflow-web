@@ -30,7 +30,7 @@ export function HeaderSearch() {
         type="search"
         aria-label="Search receipts"
         placeholder="Search receipts, buyers or TIN"
-        className="h-10 w-72 rounded-xl border border-line bg-surface pr-10 pl-10 text-[13px] placeholder:text-ink-faint focus:border-brand/60 focus:outline-none xl:w-80"
+        className="h-10 w-72 rounded-xl border border-line bg-surface pr-10 pl-10 text-[13px] placeholder:text-ink-faint focus:border-brand-strong/60 focus:outline-none xl:w-80"
       />
       <kbd className="pointer-events-none absolute top-1/2 right-2.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-md border border-line font-sans text-[11px] text-ink-faint">
         /

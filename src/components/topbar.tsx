@@ -37,7 +37,7 @@ export async function Topbar() {
             href="/sales?review=pending"
             aria-label={pending ? `${pending} receipts pending review` : "No receipts pending review"}
             title={pending ? `${pending} receipts pending review` : "No receipts pending review"}
-            className="relative flex size-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+            className="relative flex size-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
           >
             <Bell className="size-4" />
             {pending > 0 && <span className="absolute top-2 right-2.5 size-2 rounded-full bg-brand ring-2 ring-surface" />}
