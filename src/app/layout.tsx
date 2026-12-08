@@ -32,13 +32,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "VatFlow",
     description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
-    images: ["/brand/og-banner.png"],
+    images: ["/brand/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "VatFlow",
     description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
-    images: ["/brand/og-banner.png"],
+    images: ["/brand/og-image.png"],
   },
 };
 
