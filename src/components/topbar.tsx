@@ -6,10 +6,11 @@ import { pendingReviewCount } from "@/lib/review";
 import { ethiopianMonthName, gregorianToEthiopian } from "@/lib/ethiopian";
 import { addisTodayIso, formatGregorianDate } from "@/lib/utils";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
 import { HeaderSearch, RangeSelect } from "@/components/header-controls";
 
-/** The reference's header row: shop and date on the left; search, range, alerts and account on the right. */
+/** The reference's header row: shop and date on the left; search, range, theme, alerts and account on the right. */
 export async function Topbar() {
   const session = await getCurrentProfile();
   if (!session) return null;
@@ -32,6 +33,10 @@ export async function Topbar() {
         <Suspense>
           <RangeSelect />
         </Suspense>
+        {/* Phones get it in the mobile nav bar above; this row is full there. */}
+        <div className="hidden md:block">
+          <ThemeToggle />
+        </div>
         {isAdmin && (
           <Link
             href="/sales?review=pending"
