@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ChevronsUpDown, LogOut, Settings, UserRound } from "lucide-react";
+import { ChevronsUpDown, LogOut, Moon, Settings, Sun, UserRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -54,16 +54,16 @@ export function UserMenu({
       {variant === "avatar" ? (
         <DropdownMenuTrigger
           aria-label={`Account menu for ${fullName}`}
-          className="flex size-10 flex-none items-center justify-center rounded-xl border border-line bg-surface text-[13px] font-semibold outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand data-[state=open]:bg-surface-2"
+          className="flex size-10 flex-none items-center justify-center rounded-xl border border-line bg-surface text-[13px] font-semibold outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
         >
           {initials}
         </DropdownMenuTrigger>
       ) : (
         <DropdownMenuTrigger
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand data-[state=open]:bg-surface-2"
+          className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
           aria-label={`Account menu for ${fullName}`}
         >
-          <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand ring-1 ring-brand/15">
+          <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand-strong ring-1 ring-brand/15">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
@@ -94,6 +94,7 @@ export function UserMenu({
             Shop settings
           </DropdownMenuItem>
         )}
+        <ThemeItem />
         <div className="my-1 h-px bg-line" role="separator" />
         <DropdownMenuItem variant="destructive" onSelect={signOut}>
           <LogOut />
@@ -101,5 +102,27 @@ export function UserMenu({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/** Light/dark switch, saved in localStorage (read by the script in app/layout.tsx).
+ * Only mounted while the menu is open, so reading the DOM here never runs on the server. */
+function ThemeItem() {
+  const light = document.documentElement.dataset.theme === "light";
+
+  function toggle() {
+    const next = light ? "dark" : "light";
+    if (next === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  }
+
+  return (
+    <DropdownMenuItem onSelect={toggle}>
+      {light ? <Moon /> : <Sun />}
+      {light ? "Dark theme" : "Light theme"}
+    </DropdownMenuItem>
   );
 }

@@ -167,9 +167,9 @@ export function MfaStep({ onVerified }: { onVerified?: () => void } = {}) {
                         error
                           ? "border-critical"
                           : code[i]
-                            ? "border-brand/60"
+                            ? "border-brand-strong/60"
                             : active
-                              ? "border-line group-focus-within:border-brand group-focus-within:ring-2 group-focus-within:ring-brand/30"
+                              ? "border-line group-focus-within:border-brand-strong group-focus-within:ring-2 group-focus-within:ring-brand/30"
                               : "border-line"
                       }`}
                     >
@@ -217,7 +217,7 @@ export function MfaStep({ onVerified }: { onVerified?: () => void } = {}) {
         <button
           type="button"
           onClick={handleSignOut}
-          className="font-semibold text-brand hover:underline"
+          className="font-semibold text-brand-strong hover:underline"
         >
           Sign out
         </button>

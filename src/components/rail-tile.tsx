@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 
 /** 40px rail tile: lime tint when active, a hover label to the right. */
 export function railTileClass(active: boolean) {
-  return `group/tile relative flex size-10 flex-none items-center justify-center rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-brand [&_svg]:size-[18px] ${
+  return `group/tile relative flex size-10 flex-none items-center justify-center rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-brand-strong [&_svg]:size-[18px] ${
     active
-      ? "border-brand/15 bg-brand/15 text-brand"
+      ? "border-brand/15 bg-brand/15 text-brand-strong"
       : "border-line bg-surface-2/70 text-ink-soft hover:bg-surface-2 hover:text-foreground"
   }`;
 }

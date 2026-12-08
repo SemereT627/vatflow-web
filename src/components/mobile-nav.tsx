@@ -73,7 +73,7 @@ export function MobileNav({
                           onClick={() => setOpen(false)}
                           className={`flex items-center gap-2.5 rounded-r-lg border-l-2 py-2.5 pl-2 pr-2.5 text-sm font-semibold ${
                             active
-                              ? "border-brand bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand"
+                              ? "border-brand-strong bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand-strong"
                               : "border-transparent text-ink-soft hover:bg-surface-2 hover:text-foreground"
                           }`}
                         >

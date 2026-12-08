@@ -14,7 +14,7 @@ export function KilnLink() {
       rel="noopener noreferrer"
       aria-label="Kiln (opens in a new tab)"
       title="Kiln"
-      className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+      className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
     >
       <span className="relative size-4 flex-none">
         <Image src="/brand/kiln-mark.png" alt="" fill sizes="16px" className="object-contain" />

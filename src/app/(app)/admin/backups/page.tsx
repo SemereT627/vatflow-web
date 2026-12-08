@@ -98,7 +98,7 @@ export default async function BackupsPage() {
                   <TableCell className="text-right">
                     <a
                       href={`/api/admin/backups/download?path=${encodeURIComponent(b.pathname)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-strong hover:underline"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download

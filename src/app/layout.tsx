@@ -46,7 +46,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${lexend.variable} ${geistMono.variable} ${notoEthiopic.variable} h-full antialiased`}
+      // The script below may add data-theme before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Dark is the default; apply a saved light choice before first paint (no flash). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="h-full font-sans text-foreground">
         <QueryProvider>{children}</QueryProvider>
       </body>

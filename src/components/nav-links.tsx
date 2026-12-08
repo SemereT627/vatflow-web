@@ -29,7 +29,7 @@ export function RailLinks({ items }: { items: NavLink[] }) {
             {active && <span className="absolute top-1/2 -left-4 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" />}
             {link.icon}
             {!!link.badge && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-bold text-black tabular-nums">
+              <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-bold text-background tabular-nums">
                 {link.badge}
               </span>
             )}

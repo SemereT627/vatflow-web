@@ -12,6 +12,8 @@
   --ink-faint: #6a6a67;
   --brand: #9cea36;
   --brand-ink: #0e1802;
+  /* Lime used as text or an outline (fills keep --brand). */
+  --brand-strong: #9cea36;
   --accent: #9cea36;
   --accent-ink: #0e1802;
   /* Ranked series (top products): lime, olive, then greys. */
@@ -33,7 +35,41 @@
   --warn-bg: #3a2e12;
   --critical: #e5584a;
   --critical-bg: #321b15;
+  /* Faint lime wash behind summary boxes. */
+  --glow: #1d1f14;
   color-scheme: dark;
+}
+
+/* Light "Pulse": same lime fills with dark ink on them; anything lime that is
+   read as text or a focus ring uses --brand-strong, dark enough for white. */
+:root[data-theme="light"] {
+  --background: #f3f3ef;
+  --foreground: #161616;
+  --surface: #ffffff;
+  --surface-2: #ecece7;
+  --line: rgb(0 0 0 / 0.08);
+  --ink-soft: #62625d;
+  --ink-faint: #8a8a84;
+  --brand-strong: #377309;
+  --s1: #5aa514;
+  --s2: #8a9a2c;
+  --s3: #8f8f89;
+  --s4: #a9a9a3;
+  --s5: #c2c2bc;
+  --s6: #d6d6d0;
+  --heat-0: #ecece7;
+  --heat-1: #dcefc2;
+  --heat-2: #bfe28f;
+  --heat-3: #8ccc45;
+  --heat-4: #5aa514;
+  --good: #377309;
+  --good-bg: #e5f3cf;
+  --warn: #855a04;
+  --warn-bg: #f7ecd2;
+  --critical: #b3321f;
+  --critical-bg: #fbe4e0;
+  --glow: #edf5df;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -46,6 +82,8 @@
   --color-ink-faint: var(--ink-faint);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-strong: var(--brand-strong);
+  --color-glow: var(--glow);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-s1: var(--s1);

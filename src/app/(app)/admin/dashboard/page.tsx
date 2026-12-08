@@ -202,7 +202,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
               <Link
                 href={k.href}
                 aria-label={`Open ${k.label.toLowerCase()} details`}
-                className="flex size-7 flex-none items-center justify-center rounded-full bg-brand text-brand-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="flex size-7 flex-none items-center justify-center rounded-full bg-brand text-brand-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
               >
                 <ArrowUpRight className="size-4" strokeWidth={2.5} />
               </Link>
@@ -230,7 +230,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
               href="/sales"
               aria-label="Record a sale on the Sales page"
               title="New sale"
-              className="flex size-8 items-center justify-center rounded-lg bg-surface-2 text-ink-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+              className="flex size-8 items-center justify-center rounded-lg bg-surface-2 text-ink-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
             >
               <Plus className="size-4" />
             </Link>
@@ -255,7 +255,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
               return (
                 <li key={s.label}>
                   {s.href ? (
-                    <Link href={s.href} className={`${cls} transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand`}>
+                    <Link href={s.href} className={`${cls} transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong`}>
                       {body}
                     </Link>
                   ) : (
@@ -277,7 +277,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
             <h2 className="text-[15px] font-semibold">Top products</h2>
             <Link
               href="/admin/products"
-              className="flex h-8 items-center gap-1 rounded-lg bg-brand px-3 text-[13px] font-semibold text-brand-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="flex h-8 items-center gap-1 rounded-lg bg-brand px-3 text-[13px] font-semibold text-brand-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
             >
               Last {rangeDays} days
               <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
@@ -290,7 +290,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
                   <ProductDonut shares={shares} total={sharesTotal} />
                 </div>
               </div>
-              <p className="rounded-xl border border-line bg-gradient-to-b from-transparent to-[#1c1e13] px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
+              <p className="rounded-xl border border-line bg-gradient-to-b from-transparent to-glow px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
                 {shares.length > 5 ? "The top 5 products are " : "These products are "}
                 <b className="font-semibold text-foreground">{Math.round(share(topFive, sharesTotal))}%</b> of sales before VAT;{" "}
                 <b className="font-semibold text-foreground">{formatNumber(cur.products)}</b> of{" "}
@@ -379,14 +379,14 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
                   <span
                     key={cell.date}
                     title={cell.future ? undefined : `${cell.date}: ${formatMoney(cell.value)} ETB, ${cell.receipts} receipts`}
-                    className={`rounded-[4px] ${heat.peak?.date === cell.date ? "outline-1 outline-offset-1 outline-brand" : ""}`}
+                    className={`rounded-[4px] ${heat.peak?.date === cell.date ? "outline-1 outline-offset-1 outline-brand-strong" : ""}`}
                     style={{ background: cell.future ? "transparent" : `var(--heat-${level(cell.value)})` }}
                   />
                 ))}
               </div>
             ))}
           </div>
-          <dl className="mt-3 grid grid-cols-3 gap-3 rounded-xl border border-line bg-gradient-to-b from-transparent to-[#1e2013] px-4 py-2.5">
+          <dl className="mt-3 grid grid-cols-3 gap-3 rounded-xl border border-line bg-gradient-to-b from-transparent to-glow px-4 py-2.5">
             {[
               ["Busiest day", heat.peak?.label ?? "—"],
               [
@@ -403,7 +403,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
           </dl>
         </section>
 
-        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface bg-[radial-gradient(circle_at_100%_0%,#1d1f14,transparent_60%)] p-5 md:col-span-2 lg:col-span-1 lg:min-h-0">
+        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface bg-[radial-gradient(circle_at_100%_0%,var(--color-glow),transparent_60%)] p-5 md:col-span-2 lg:col-span-1 lg:min-h-0">
           <h2 className="text-[15px] font-semibold">Ministry export</h2>
           <p className="mt-1.5 text-[13px] text-ink-soft">Monthly VAT journal in the Ministry of Revenue format.</p>
           <div className="mt-auto flex flex-wrap gap-2 pt-5">
@@ -415,7 +415,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
               <Link
                 key={c.href}
                 href={c.href}
-                className="rounded-full border border-line bg-background/40 px-3 py-1.5 text-xs text-ink-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+                className="rounded-full border border-line bg-background/40 px-3 py-1.5 text-xs text-ink-soft transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
               >
                 {c.label}
               </Link>

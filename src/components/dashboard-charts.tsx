@@ -104,7 +104,7 @@ export function SalesBars({ views, initial }: { views: BarView[]; initial: strin
                 setViewKey(v.key);
                 setSelected(v.bars.length - 1);
               }}
-              className={`h-7 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand ${
+              className={`h-7 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand-strong ${
                 v.key === view.key ? "bg-brand font-semibold text-brand-ink" : "text-ink-soft hover:text-foreground"
               }`}
             >
@@ -143,10 +143,10 @@ export function SalesBars({ views, initial }: { views: BarView[]; initial: strin
                       onMouseEnter={() => setSelected(i)}
                       onFocus={() => setSelected(i)}
                       onClick={() => setSelected(i)}
-                      className={`relative w-full max-w-12 rounded-[10px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                      className={`relative w-full max-w-12 rounded-[10px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong ${
                         on
                           ? "bg-brand shadow-[0_0_28px_-6px_rgb(156_234_54/0.55)]"
-                          : "bg-hatch bg-[#1c1c1b] text-white/[0.05] hover:bg-[#222221]"
+                          : "bg-hatch bg-surface-2 text-foreground/[0.05] hover:bg-[color-mix(in_srgb,var(--color-surface-2),var(--color-foreground)_4%)]"
                       }`}
                       style={{ height: `${pct}%`, minHeight: 14 }}
                     >
@@ -290,7 +290,7 @@ export function ExportPicker({ months }: { months: { key: string; title: string 
         href={`/api/exports/monthly?year=${year}&month=${month}`}
         aria-label="Download the monthly journal (XLSX)"
         title="Download XLSX"
-        className="flex size-11 flex-none items-center justify-center rounded-xl bg-brand text-brand-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="flex size-11 flex-none items-center justify-center rounded-xl bg-brand text-brand-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
       >
         <Download className="size-4" />
       </a>
