@@ -49,11 +49,10 @@ export async function Sidebar() {
         <Link
           href={isAdmin ? "/admin/dashboard" : "/sales"}
           aria-label="VatFlow home"
-          className="mb-4 flex size-10 flex-none items-center justify-center rounded-xl border border-line bg-surface-2"
+          className="relative mb-4 size-10 flex-none rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
         >
-          <span className="relative size-6">
-            <Image src="/brand/mark.png" alt="" fill sizes="24px" className="object-contain" />
-          </span>
+          {/* The mark is its own rounded tile, so no frame around it. */}
+          <Image src="/brand/logo.png" alt="" fill sizes="40px" className="object-contain" />
         </Link>
 
         <nav aria-label="Main" className="flex flex-col items-center gap-4">

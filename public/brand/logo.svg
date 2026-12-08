@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>VatFlow</title>
+  <rect width="64" height="64" rx="18" fill="#16200a"/>
+  <path d="M12 27 C20 19 26 19 32 27 S44 35 52 27" fill="none" stroke="#9cea36" stroke-width="6" stroke-linecap="round"/>
+  <path d="M12 40 C20 32 26 32 32 40 S44 48 52 40" fill="none" stroke="#5f8f22" stroke-width="6" stroke-linecap="round"/>
+</svg>
