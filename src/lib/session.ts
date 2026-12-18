@@ -1,7 +1,14 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile, Shop } from "@/lib/types";
 
-export async function getCurrentProfile(): Promise<{ profile: Profile; shop: Shop; email: string | null } | null> {
+// cache(): Sidebar, Topbar and the page each call this while rendering one
+// request; without it that was 3 Auth checks and 6 queries per navigation.
+export const getCurrentProfile = cache(async function getCurrentProfile(): Promise<{
+  profile: Profile;
+  shop: Shop;
+  email: string | null;
+} | null> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -29,4 +36,4 @@ export async function getCurrentProfile(): Promise<{ profile: Profile; shop: Sho
   if (!shop) return null;
 
   return { profile: profile as Profile, shop: shop as Shop, email: user.email ?? null };
-}
+});

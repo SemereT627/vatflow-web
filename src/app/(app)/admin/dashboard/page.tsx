@@ -187,7 +187,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
   const exportMonths = months.slice(-6);
 
   return (
-    <div className="flex flex-1 flex-col gap-2.5 px-4 pb-6 md:px-8 lg:min-h-[840px]">
+    <div className="flex flex-1 flex-col gap-2.5 px-4 pb-6 md:px-8 lg:min-h-[640px]">
       <h1 className="sr-only">Dashboard</h1>
 
       {/* KPIs */}
