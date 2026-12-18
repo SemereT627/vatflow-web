@@ -52,9 +52,11 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims verifies the JWT locally against the project's cached ES256 keys
+  // (no Auth round-trip per request); it refreshes an expired session like
+  // getUser. Pages still call getUser via getCurrentProfile.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const user = claimsData?.claims ? { id: claimsData.claims.sub } : null;
 
   const onLogin = request.nextUrl.pathname.startsWith("/login");
 
