@@ -46,15 +46,15 @@ export function RangeSelect() {
   const pathname = usePathname();
   const params = useSearchParams();
   const router = useRouter();
-  if (pathname !== "/admin/dashboard" || params.get("view") !== "overview") return null;
+  if (pathname !== "/admin/dashboard" || params.get("view") === "board") return null;
 
   return (
-    <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?view=overview&range=${v}`)}>
+    <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?range=${v}`)}>
       <SelectTrigger
         aria-label="Date range"
-        className="h-9 w-auto gap-2 rounded-lg bg-surface px-3 text-[13px] font-medium [&>svg:last-child]:ml-2"
+        className="h-9 w-auto gap-2 rounded-lg bg-surface px-3 text-[13px] font-medium sm:[&>svg:last-child]:ml-2"
       >
-        <CalendarDays className="size-4 text-ink-soft" aria-hidden="true" />
+        <CalendarDays className="hidden size-4 text-ink-soft sm:block" aria-hidden="true" />
         <SelectValue />
       </SelectTrigger>
       <SelectContent align="end">
@@ -85,7 +85,7 @@ export function Breadcrumb() {
   const params = useSearchParams();
   const crumbs =
     pathname === "/admin/dashboard"
-      ? ["Dashboard", params.get("view") === "overview" ? "Overview" : "Board"]
+      ? ["Dashboard", params.get("view") === "board" ? "Board" : "Overview"]
       : (CRUMBS[pathname] ?? []);
 
   return (
@@ -101,7 +101,7 @@ export function Breadcrumb() {
           </Link>
         </li>
         {crumbs.map((c, i) => (
-          <li key={c} className="flex min-w-0 items-center gap-2">
+          <li key={c} className={`min-w-0 items-center gap-2 ${i === crumbs.length - 1 ? "flex" : "hidden sm:flex"}`}>
             <ChevronRight className="size-3.5 flex-none text-ink-faint" aria-hidden="true" />
             {i === crumbs.length - 1 ? (
               <span aria-current="page" className="truncate rounded-md bg-surface-2 px-2 py-1 font-medium text-foreground">
