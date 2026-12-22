@@ -6,6 +6,7 @@ import { pendingReviewCount } from "@/lib/review";
 import { ethiopianMonthName, gregorianToEthiopian } from "@/lib/ethiopian";
 import { addisTodayIso, formatGregorianDate } from "@/lib/utils";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { SidebarToggle } from "@/components/sidebar-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Breadcrumb, RangeSelect } from "@/components/header-controls";
 
@@ -22,7 +23,10 @@ export async function Topbar() {
   return (
     <header className="sticky top-0 z-10 flex flex-none items-center justify-between gap-3 bg-panel/85 px-4 py-3 backdrop-blur-md md:px-8">
       {/* No Suspense: it would hydrate late, and an early click would reload the page. */}
-      <Breadcrumb home={isAdmin ? "/admin/dashboard" : "/sales"} />
+      <div className="flex min-w-0 items-center gap-1">
+        <SidebarToggle />
+        <Breadcrumb home={isAdmin ? "/admin/dashboard" : "/sales"} />
+      </div>
       <div className="flex flex-none items-center gap-2">
         <p className="mr-2 hidden text-xs text-ink-soft xl:block">
           {ethiopianMonthName(ec.month)} {ec.day}, {ec.year} E.C. · {formatGregorianDate(today)}

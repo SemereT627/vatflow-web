@@ -5,39 +5,57 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CalendarDays, ChevronRight, House, Search } from "lucide-react";
 import Link from "next/link";
 import { RANGE_OPTIONS, parseRange } from "@/lib/dashboard";
+import { setSidebarRail } from "@/components/sidebar-toggle";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 /** Receipt search; submits to the Sales list (?q=). "/" focuses it from anywhere. */
 export function HeaderSearch() {
   const ref = useRef<HTMLInputElement>(null);
 
+  /** The folded sidebar has no room to type, so it unfolds first. */
+  function open() {
+    setSidebarRail(false);
+    ref.current?.focus();
+  }
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const t = e.target as HTMLElement;
       if (e.key !== "/" || t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
       e.preventDefault();
-      ref.current?.focus();
+      open();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
-    <form action="/sales" role="search" className="relative">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
-      <input
-        ref={ref}
-        name="q"
-        type="search"
-        aria-label="Search receipts, buyers or TIN"
-        title="Search receipts, buyers or TIN"
-        placeholder="Search"
-        className="h-9 w-full rounded-lg border border-line bg-surface pr-9 pl-9 text-[13px] placeholder:text-ink-faint focus:border-brand-strong/60 focus:outline-none"
-      />
-      <kbd className="pointer-events-none absolute top-1/2 right-2.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-md border border-line font-sans text-[11px] text-ink-faint">
-        /
-      </kbd>
-    </form>
+    <>
+      <button
+        type="button"
+        onClick={open}
+        aria-label="Search receipts"
+        title="Search"
+        className="hidden h-9 flex-none items-center justify-center rounded-lg border border-line bg-surface text-ink-faint hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong rail:flex"
+      >
+        <Search className="size-4" />
+      </button>
+      <form action="/sales" role="search" className="relative rail:hidden">
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
+        <input
+          ref={ref}
+          name="q"
+          type="search"
+          aria-label="Search receipts, buyers or TIN"
+          title="Search receipts, buyers or TIN"
+          placeholder="Search"
+          className="h-9 w-full rounded-lg border border-line bg-surface pr-9 pl-9 text-[13px] placeholder:text-ink-faint focus:border-brand-strong/60 focus:outline-none"
+        />
+        <kbd className="pointer-events-none absolute top-1/2 right-2.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-md border border-line font-sans text-[11px] text-ink-faint">
+          /
+        </kbd>
+      </form>
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronRight, Folder, House, Package, SlidersHorizontal, TrendingUp, Users } from "lucide-react";
+import { Archive, ArrowUpRight, Ban, ChevronRight, FileText, House, Package, SlidersHorizontal, TrendingUp, Users } from "lucide-react";
 import { getCurrentProfile } from "@/lib/session";
 import { pendingReviewCount } from "@/lib/review";
 import { NavRows, type NavGroup } from "@/components/nav-links";
@@ -12,7 +12,7 @@ import { isOwner } from "@/lib/owner";
 
 /**
  * Desktop: shop card (account menu), search, page links, then collapsible
- * Reports and Apps groups. Mobile: the drawer menu.
+ * Reports and Apps groups; folds to an icon rail. Mobile: the drawer menu.
  */
 export async function Sidebar() {
   const session = await getCurrentProfile();
@@ -36,9 +36,9 @@ export async function Sidebar() {
         {
           label: "Reports",
           items: [
-            { href: "/admin/reports", label: "Monthly journal", icon: <Folder />, exact: true },
-            { href: "/admin/reports/voided", label: "Voided sales", icon: <Folder /> },
-            ...(isOwner(session.email) ? [{ href: "/admin/backups", label: "Backups", icon: <Folder /> }] : []),
+            { href: "/admin/reports", label: "Monthly journal", icon: <FileText />, exact: true },
+            { href: "/admin/reports/voided", label: "Voided sales", icon: <Ban /> },
+            ...(isOwner(session.email) ? [{ href: "/admin/backups", label: "Backups", icon: <Archive /> }] : []),
           ],
         },
       ]
@@ -48,7 +48,7 @@ export async function Sidebar() {
     <>
       <MobileNav groups={groups} fullName={session.profile.full_name} role={session.profile.role} />
 
-      <aside className="hidden w-60 flex-none flex-col gap-4 overflow-y-auto p-3 md:sticky md:top-0 md:flex md:h-screen">
+      <aside className="hidden w-60 flex-none transition-[width] duration-200 motion-reduce:transition-none rail:w-[62px] rail:overflow-x-hidden flex-col gap-4 overflow-y-auto p-3 md:sticky md:top-0 md:flex md:h-screen">
         <UserMenu
           shopName={session.shop.business_name}
           fullName={session.profile.full_name}
@@ -73,13 +73,14 @@ export async function Sidebar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kiln (opens in a new tab)"
+                title="Kiln"
                 className={`${navRowClass} border-transparent text-ink-soft hover:bg-surface hover:text-foreground`}
               >
                 <span className="relative size-4 flex-none">
                   <Image src="/brand/kiln-mark.png" alt="" fill sizes="16px" className="object-contain" />
                 </span>
-                Kiln
-                <ArrowUpRight className="ml-auto text-ink-faint" />
+                <span className="rail:sr-only">Kiln</span>
+                <ArrowUpRight className="ml-auto text-ink-faint rail:hidden" />
               </a>
             </Group>
           )}
@@ -92,9 +93,9 @@ export async function Sidebar() {
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details open className="group/nav">
-      <summary className="mb-0.5 flex h-8 cursor-pointer list-none items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-ink-faint hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong [&::-webkit-details-marker]:hidden">
+      <summary title={label} className="mb-0.5 flex h-8 cursor-pointer list-none items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-ink-faint hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong [&::-webkit-details-marker]:hidden">
         <ChevronRight className="size-4 transition-transform group-open/nav:rotate-90" aria-hidden="true" />
-        {label}
+        <span className="rail:sr-only">{label}</span>
       </summary>
       {children}
     </details>

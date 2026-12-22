@@ -42,14 +42,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geist.variable} ${notoEthiopic.variable} h-full antialiased`}
-      // The script below may add data-theme before React hydrates.
+      // The script below may add data-theme and data-sidebar before React hydrates.
       suppressHydrationWarning
     >
       <head>
-        {/* Dark is the default; apply a saved light choice before first paint (no flash). */}
+        {/* Dark is the default; apply a saved light choice and folded sidebar before first paint (no flash). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light";if(localStorage.getItem("sidebar")==="rail")document.documentElement.dataset.sidebar="rail"}catch(e){}`,
           }}
         />
       </head>

@@ -24,6 +24,7 @@ export function NavRows({ items }: { items: NavLink[] }) {
           <li key={link.href}>
             <Link
               href={link.href}
+              title={link.label}
               aria-label={link.badge ? `${link.label} (${link.badge} pending review)` : undefined}
               aria-current={active ? "page" : undefined}
               className={`${navRowClass} ${
@@ -31,9 +32,9 @@ export function NavRows({ items }: { items: NavLink[] }) {
               }`}
             >
               {link.icon}
-              <span className="truncate">{link.label}</span>
+              <span className="truncate rail:sr-only">{link.label}</span>
               {!!link.badge && (
-                <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-medium text-warn tabular-nums">
+                <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-medium text-warn tabular-nums rail:absolute rail:top-1 rail:right-1 rail:size-2 rail:overflow-hidden rail:bg-mark-orange rail:p-0 rail:text-[0px]">
                   {link.badge}
                 </span>
               )}
