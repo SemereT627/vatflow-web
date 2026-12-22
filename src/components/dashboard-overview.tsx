@@ -67,7 +67,7 @@ function diffChip(current: number, previous: number, unit = ""): Change {
 
 const share = (part: number, whole: number) => (whole ? (part / whole) * 100 : 0);
 
-/** Analytics view of the dashboard (?view=overview): KPIs, charts, insight and Ministry export. */
+/** Default view of the dashboard: KPIs, charts, insight and Ministry export. */
 export async function DashboardOverview({ shopId, rangeDays }: { shopId: string; rangeDays: RangeDays }) {
   const today = addisTodayIso();
   const start = addDays(today, -(rangeDays - 1));
@@ -180,8 +180,10 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
 
   const exportMonths = months.slice(-6);
 
+  // The one-screen, three-column fit needs ~1100px beside the sidebar; narrower windows scroll.
+  // rem, not px: Tailwind sorts px breakpoints before lg, so lg would win.
   return (
-    <div className="flex flex-1 flex-col gap-2.5 px-4 pb-6 md:px-8 lg:min-h-[640px]">
+    <div className="flex flex-1 flex-col gap-2.5 px-4 pb-4 md:px-8 min-[87.5rem]:min-h-[738px]">
       {/* KPIs */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k) => (
@@ -214,8 +216,8 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
       </div>
 
       {/* Ledger signals · sales bars · top products */}
-      <div className="grid gap-2.5 md:grid-cols-2 lg:min-h-0 lg:flex-[1.37] lg:grid-cols-[minmax(0,277fr)_minmax(0,696fr)_minmax(0,337fr)]">
-        <section className="flex min-h-72 flex-col rounded-2xl border border-line bg-surface p-4 lg:min-h-0">
+      <div className="grid gap-2.5 lg:grid-cols-2 min-[87.5rem]:min-h-0 min-[87.5rem]:flex-[1.37] min-[87.5rem]:grid-cols-[minmax(0,277fr)_minmax(0,696fr)_minmax(0,337fr)]">
+        <section className="flex min-h-72 flex-col rounded-2xl border border-line bg-surface p-4 min-[87.5rem]:min-h-0">
           <div className="mb-3 flex items-center justify-between gap-2 pl-1">
             <h2 className="text-[15px] font-semibold">Ledger signals</h2>
             <Link
@@ -259,12 +261,12 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
           </ul>
         </section>
 
-        <section className="flex min-h-96 flex-col rounded-2xl border border-line bg-surface p-3 md:order-first md:col-span-2 lg:order-none lg:col-span-1 lg:min-h-0">
+        <section className="flex min-h-96 flex-col rounded-2xl border border-line bg-surface p-3 lg:order-first lg:col-span-2 min-[87.5rem]:order-none min-[87.5rem]:col-span-1 min-[87.5rem]:min-h-0">
           <h2 className="sr-only">Sales before VAT</h2>
           <SalesBars views={barViews} initial="weekly" />
         </section>
 
-        <section className="flex min-h-72 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 lg:min-h-0">
+        <section className="flex min-h-72 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 min-[87.5rem]:min-h-0">
           <div className="flex items-center justify-between gap-2 pl-1">
             <h2 className="text-[15px] font-semibold">Top products</h2>
             <Link
@@ -296,8 +298,8 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
       </div>
 
       {/* Insight · heatmap · export */}
-      <div className="grid gap-2.5 md:grid-cols-2 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,368fr)_minmax(0,460fr)_minmax(0,480fr)]">
-        <section className="relative flex min-h-64 flex-col overflow-hidden rounded-2xl bg-[linear-gradient(140deg,#b4f562_0%,#9cea36_45%,#93f01a_100%)] p-5 text-[#0d0d0d] lg:min-h-0">
+      <div className="grid gap-2.5 lg:grid-cols-2 min-[87.5rem]:min-h-0 min-[87.5rem]:flex-1 min-[87.5rem]:grid-cols-[minmax(0,368fr)_minmax(0,460fr)_minmax(0,480fr)]">
+        <section className="relative flex min-h-64 flex-col overflow-hidden rounded-2xl bg-[linear-gradient(140deg,#b4f562_0%,#9cea36_45%,#93f01a_100%)] p-5 text-[#0d0d0d] min-[87.5rem]:min-h-0">
           <div aria-hidden="true" className="absolute -top-16 -right-16 size-44 rounded-full bg-[#86d020]/70">
             <Sparkle className="absolute bottom-12 left-11 size-7 fill-[#3d5c0c] text-[#3d5c0c]" />
             <Sparkle className="absolute bottom-[86px] left-7 size-2.5 fill-[#3d5c0c]/70 text-[#3d5c0c]/70" />
@@ -339,7 +341,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
           </div>
         </section>
 
-        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface p-4 lg:min-h-0">
+        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface p-4 min-[87.5rem]:min-h-0">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="text-[15px] font-semibold">Sales by weekday and week</h2>
             <div className="flex items-center gap-1 text-[11px] text-ink-faint" aria-hidden="true">
@@ -395,7 +397,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
           </dl>
         </section>
 
-        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface bg-[radial-gradient(circle_at_100%_0%,var(--color-glow),transparent_60%)] p-5 md:col-span-2 lg:col-span-1 lg:min-h-0">
+        <section className="flex min-h-64 flex-col rounded-2xl border border-line bg-surface bg-[radial-gradient(circle_at_100%_0%,var(--color-glow),transparent_60%)] p-5 lg:col-span-2 min-[87.5rem]:col-span-1 min-[87.5rem]:min-h-0">
           <h2 className="text-[15px] font-semibold">Ministry export</h2>
           <p className="mt-1.5 text-[13px] text-ink-soft">Monthly VAT journal in the Ministry of Revenue format.</p>
           <div className="mt-auto flex flex-wrap gap-2 pt-5">

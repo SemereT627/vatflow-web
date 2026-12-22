@@ -30,26 +30,26 @@ export default async function AdminDashboardPage({
   if (session.profile.role !== "admin") redirect("/sales");
 
   const params = await searchParams;
-  const overview = params.view === "overview";
+  const overview = params.view !== "board";
   const series = parseSeries(params.series);
   const sort = params.sort === "oldest" ? "oldest" : "";
 
   const boardHref = (next: { series?: string; sort?: string }) => {
-    const q = new URLSearchParams(Object.entries({ series, sort, ...next }).filter(([, v]) => v));
-    return q.size ? `/admin/dashboard?${q}` : "/admin/dashboard";
+    const q = new URLSearchParams(Object.entries({ view: "board", series, sort, ...next }).filter(([, v]) => v));
+    return `/admin/dashboard?${q}`;
   };
   const tabs = [
-    { label: "Board", href: "/admin/dashboard", active: !overview },
+    { label: "Overview", href: "/admin/dashboard", active: overview },
+    { label: "Board", href: "/admin/dashboard?view=board", active: !overview },
     { label: "List", href: "/sales" },
-    { label: "Overview", href: "/admin/dashboard?view=overview", active: overview },
     { label: "Pending review", href: "/sales?review=pending" },
   ];
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex-none px-4 pt-1 pb-5 md:px-8">
+      <div className="flex-none px-4 pt-1 pb-3 md:px-8">
         <h1 className="text-2xl font-semibold tracking-tight">Receipts &amp; VAT</h1>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <nav aria-label="Dashboard views" className="flex max-w-full gap-1 overflow-x-auto">
             {tabs.map((t) => (
               <Link
