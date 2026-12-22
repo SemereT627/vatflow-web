@@ -20,20 +20,20 @@ export const metadata: Metadata = {
   title: "VatFlow",
   description: "Point-of-sale VAT recording and monthly VAT reporting.",
   icons: {
-    icon: "/brand/icon.png",
+    icon: "/brand/icon.png?v=2",
     // Full-bleed square: iOS rounds the corners itself (transparent ones turn black).
-    apple: "/brand/apple-icon.png",
+    apple: "/brand/apple-icon.png?v=2",
   },
   openGraph: {
     title: "VatFlow",
     description: "Point-of-sale VAT recording and monthly VAT reporting.",
-    images: ["/brand/og-image.png"],
+    images: ["/brand/og-image.png?v=2"],
   },
   twitter: {
     card: "summary_large_image",
     title: "VatFlow",
     description: "Point-of-sale VAT recording and monthly VAT reporting.",
-    images: ["/brand/og-image.png"],
+    images: ["/brand/og-image.png?v=2"],
   },
 };
 

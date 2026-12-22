@@ -59,7 +59,7 @@ export function UserMenu({
           className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
         >
           <span className="relative size-8 flex-none">
-            <Image src="/brand/logo.png" alt="" fill sizes="32px" className="object-contain" />
+            <Image src="/brand/logo-fold.png" alt="" fill sizes="32px" className="object-contain" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[11px] leading-tight text-ink-soft">Shop</span>

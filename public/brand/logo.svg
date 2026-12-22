@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>VatFlow</title>
-  <rect width="64" height="64" rx="18" fill="#16200a"/>
-  <path d="M12 27 C20 19 26 19 32 27 S44 35 52 27" fill="none" stroke="#9cea36" stroke-width="6" stroke-linecap="round"/>
-  <path d="M12 40 C20 32 26 32 32 40 S44 48 52 40" fill="none" stroke="#5f8f22" stroke-width="6" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#191a1c"/><g transform="translate(256 260) scale(1.12) translate(-256 -260)"><path fill="#8e8f91" d="M412 132H306L203 388H309Z"/><path fill="#fff" d="M100 132H206L309 388H203Z"/></g></svg>
