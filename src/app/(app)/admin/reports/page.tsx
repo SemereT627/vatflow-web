@@ -28,15 +28,15 @@ export default async function AdminReportsPage() {
     <div className="px-4 pt-2 pb-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Monthly journal</h1>
+          <h1 className="text-2xl font-medium tracking-tight">Monthly journal</h1>
           <p className="text-sm text-ink-soft">
-            Download VAT receipts in the Ministry of Revenue XLSX format.
+            Download each month&apos;s VAT receipts as an XLSX file.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/reports/voided"
-            className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-surface-2 hover:text-foreground"
+            className="inline-flex items-center gap-2 h-9 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink-soft hover:bg-surface-2 hover:text-foreground"
           >
             <Ban className="h-3.5 w-3.5" />
             Voided sales

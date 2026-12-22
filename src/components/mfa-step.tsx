@@ -98,7 +98,7 @@ export function MfaStep({ onVerified }: { onVerified?: () => void } = {}) {
 
   return (
     <>
-      <h1 className="text-2xl font-bold">
+      <h1 className="text-2xl font-medium">
         {mode.kind === "enroll" ? "Set up two-step sign-in" : "Enter your code"}
       </h1>
       <p className="mt-1.5 text-sm text-ink-soft">
@@ -163,7 +163,7 @@ export function MfaStep({ onVerified }: { onVerified?: () => void } = {}) {
                   return (
                     <div
                       key={i}
-                      className={`flex h-12 items-center justify-center rounded-lg border bg-surface-2 font-mono text-xl font-semibold transition-colors ${
+                      className={`flex h-12 items-center justify-center rounded-lg border bg-surface-2 font-mono text-xl font-medium transition-colors ${
                         error
                           ? "border-critical"
                           : code[i]
@@ -217,7 +217,7 @@ export function MfaStep({ onVerified }: { onVerified?: () => void } = {}) {
         <button
           type="button"
           onClick={handleSignOut}
-          className="font-semibold text-brand-strong hover:underline"
+          className="font-medium text-brand-strong hover:underline"
         >
           Sign out
         </button>

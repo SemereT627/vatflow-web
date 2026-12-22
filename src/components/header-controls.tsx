@@ -52,7 +52,7 @@ export function RangeSelect() {
     <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?range=${v}`)}>
       <SelectTrigger
         aria-label="Date range"
-        className="h-9 w-auto gap-2 rounded-lg bg-surface px-3 text-[13px] font-medium sm:[&>svg:last-child]:ml-2"
+        className="h-9 w-auto gap-2 rounded-lg border-transparent bg-raised px-3 text-[13px] font-medium sm:[&>svg:last-child]:ml-2"
       >
         <CalendarDays className="hidden size-4 text-ink-soft sm:block" aria-hidden="true" />
         <SelectValue />
@@ -108,7 +108,7 @@ export function Breadcrumb({ home }: { home: string }) {
           <li key={c} className={`min-w-0 items-center gap-2 ${i === crumbs.length - 1 ? "flex" : "hidden sm:flex"}`}>
             <ChevronRight className="size-3.5 flex-none text-ink-faint" aria-hidden="true" />
             {i === crumbs.length - 1 ? (
-              <span aria-current="page" className="truncate rounded-md bg-surface-2 px-2 py-1 font-medium text-foreground">
+              <span aria-current="page" className="truncate rounded-md bg-raised px-2 py-1 font-medium text-foreground">
                 {c}
               </span>
             ) : (

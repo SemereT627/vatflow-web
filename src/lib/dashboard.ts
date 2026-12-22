@@ -73,6 +73,9 @@ export function pctChange(current: number, previous: number): number | null {
   return previous ? ((current - previous) / previous) * 100 : null;
 }
 
+/** 8 -> "+8%", -4.25 -> "-4.3%". */
+export const signedPct = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(1).replace(/\.0$/, "")}%`;
+
 /** 186921 -> "186.9k", like the reference's "200.9k". */
 export function compactNumber(v: number): string {
   const abs = Math.abs(v);
@@ -158,45 +161,24 @@ export function barsFor(sales: DashboardSale[], spans: Span[]): Bar[] {
 
 export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-export type HeatCell = { date: string; value: number; receipts: number; future: boolean };
-
-/**
- * Sales before VAT per day for the last `weeks` weeks (Monday first), as
- * rows = weekdays and columns = weeks, plus the footer figures.
- */
-export function weekdayHeatmap(sales: DashboardSale[], today: string, weeks: number) {
+/** Sales before VAT by weekday (Monday first) over the last `weeks` weeks, this one included. */
+export function weekdayTotals(sales: DashboardSale[], today: string, weeks: number) {
   const first = addDays(weekStart(today), -(weeks - 1) * 7);
-  const byDate = new Map<string, { value: number; receipts: number }>();
+  const byDate = new Map<string, number>();
+  const byWeekday = WEEKDAYS.map((label) => ({ label, value: 0 }));
   for (const sale of inSpan(sales, first, today)) {
-    const row = byDate.get(sale.sale_date) ?? { value: 0, receipts: 0 };
-    row.value += saleTotals(sale).net;
-    row.receipts += 1;
-    byDate.set(sale.sale_date, row);
+    const { net } = saleTotals(sale);
+    byDate.set(sale.sale_date, (byDate.get(sale.sale_date) ?? 0) + net);
+    byWeekday[(new Date(sale.sale_date + "T00:00:00Z").getUTCDay() + 6) % 7].value += net;
   }
-
-  const columns = Array.from({ length: weeks }, (_, w) => addDays(first, w * 7));
-  const rows: HeatCell[][] = WEEKDAYS.map((_, day) =>
-    columns.map((col) => {
-      const date = addDays(col, day);
-      return { date, ...(byDate.get(date) ?? { value: 0, receipts: 0 }), future: date > today };
-    }),
-  );
-
-  const cells = rows.flat().filter((c) => !c.future);
-  const peak = cells.reduce<HeatCell | null>((best, c) => (c.value > (best?.value ?? 0) ? c : best), null);
-  const total = cells.reduce((sum, c) => sum + c.value, 0);
-  const byWeekday = rows.map((r) => r.reduce((sum, c) => sum + c.value, 0));
-  const busiest = byWeekday.indexOf(Math.max(...byWeekday));
+  const [peak] = [...byDate].sort((a, b) => b[1] - a[1]);
 
   return {
-    first,
-    columns: columns.map(shortDate),
-    rows,
-    max: peak?.value ?? 0,
-    peak: peak ? { date: peak.date, label: longDate(peak.date) } : null,
-    busiestWeekday: total ? { label: WEEKDAYS[busiest], share: (byWeekday[busiest] / total) * 100 } : null,
-    daysWithSales: cells.filter((c) => c.receipts > 0).length,
-    days: cells.length,
+    byWeekday,
+    total: byWeekday.reduce((sum, d) => sum + d.value, 0),
+    peak: peak ? longDate(peak[0]) : null,
+    daysWithSales: byDate.size,
+    days: (Date.parse(today) - Date.parse(first)) / 86_400_000 + 1,
   };
 }
 

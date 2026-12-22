@@ -251,7 +251,7 @@ function VoidSaleDialog({ saleId, receiptNumber }: { saleId: string; receiptNumb
         <DialogHeader>
           <DialogTitle>Void receipt #{receiptNumber}</DialogTitle>
           <DialogDescription>
-            Kept in your records but excluded from VAT totals and the Ministry export. You can restore it
+            Kept in your records but excluded from VAT totals and the monthly export. You can restore it
             later if this was a mistake.
           </DialogDescription>
         </DialogHeader>

@@ -6,6 +6,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebounce } from "@/hooks/use-debounce";
 import { SELLERS_PAGE_SIZE, fetchSellersPage, sellersListKey, type SellerRow } from "@/lib/sellers-query";
 import { SellerRowActions } from "@/components/seller-row-actions";
+import { PageButton } from "@/components/page-button";
 import { TableSearchInput } from "@/components/table-search-input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -60,7 +61,7 @@ export function SellersTable({
   const rangeEnd = Math.min(from + rows.length, total);
 
   return (
-    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-2xl border border-line bg-surface shadow-sm">
+    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface">
       <div className="flex items-center border-b border-line px-4 py-3">
         <TableSearchInput value={searchInput} onChange={setSearchInput} placeholder="Search sellers…" />
       </div>
@@ -78,15 +79,15 @@ export function SellersTable({
           <TableBody>
             {rows.map((s) => (
               <TableRow key={s.id}>
-                <TableCell className="font-semibold">{s.full_name}</TableCell>
+                <TableCell className="font-medium">{s.full_name}</TableCell>
                 <TableCell className="text-ink-soft">{s.email}</TableCell>
                 <TableCell>
                   {s.banned ? (
-                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-bold text-ink-soft">
+                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-soft">
                       Deactivated
                     </span>
                   ) : (
-                    <span className="rounded-full bg-good-bg px-2 py-0.5 text-[11px] font-bold text-good">
+                    <span className="rounded-full bg-good-bg px-2 py-0.5 text-[11px] font-medium text-good">
                       Active
                     </span>
                   )}
@@ -106,7 +107,7 @@ export function SellersTable({
                     <p className="text-sm text-ink-soft">No results for &quot;{urlSearch}&quot;.</p>
                   ) : (
                     <>
-                      <p className="text-sm font-semibold">No sellers yet</p>
+                      <p className="text-sm font-medium">No sellers yet</p>
                       <p className="mt-1 text-sm text-ink-soft">Add your first one above.</p>
                     </>
                   )}
@@ -134,26 +135,5 @@ export function SellersTable({
         </div>
       </div>
     </div>
-  );
-}
-
-function PageButton({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled: boolean;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink-soft enabled:hover:bg-surface-2 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:text-ink-faint"
-    >
-      {children}
-    </button>
   );
 }

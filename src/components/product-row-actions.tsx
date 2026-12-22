@@ -67,7 +67,7 @@ export function ProductStatusToggle({ product }: { product: ProductForActions })
         type="button"
         disabled={pending}
         onClick={toggleActive}
-        className={`rounded-full px-2 py-0.5 text-[11px] font-bold disabled:opacity-50 ${
+        className={`rounded-full px-2 py-0.5 text-[11px] font-medium disabled:opacity-50 ${
           product.is_active ? "bg-good-bg text-good" : "bg-surface-2 text-ink-soft"
         }`}
       >

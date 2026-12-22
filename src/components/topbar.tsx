@@ -20,7 +20,7 @@ export async function Topbar() {
   const ec = gregorianToEthiopian(today);
 
   return (
-    <header className="sticky top-0 z-10 flex flex-none items-center justify-between gap-3 bg-background/85 px-4 py-3 backdrop-blur-md md:px-8">
+    <header className="sticky top-0 z-10 flex flex-none items-center justify-between gap-3 bg-panel/85 px-4 py-3 backdrop-blur-md md:px-8">
       {/* No Suspense: it would hydrate late, and an early click would reload the page. */}
       <Breadcrumb home={isAdmin ? "/admin/dashboard" : "/sales"} />
       <div className="flex flex-none items-center gap-2">
@@ -39,10 +39,10 @@ export async function Topbar() {
             href="/sales?review=pending"
             aria-label={pending ? `${pending} receipts pending review` : "No receipts pending review"}
             title={pending ? `${pending} receipts pending review` : "No receipts pending review"}
-            className="relative flex size-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
+            className="relative flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
           >
             <Bell className="size-4" />
-            {pending > 0 && <span className="absolute top-2 right-2.5 size-2 rounded-full bg-brand ring-2 ring-surface" />}
+            {pending > 0 && <span className="absolute top-2 right-2.5 size-2 rounded-full bg-mark-orange ring-2 ring-surface" />}
           </Link>
         )}
         <div className="hidden sm:block">

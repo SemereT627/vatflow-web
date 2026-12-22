@@ -16,7 +16,7 @@ export function ethiopianMonthName(month: number): string {
   return monthNames.english[month - 1];
 }
 
-/** Format as dd/mm/yyyy in the Ethiopian calendar, matching the Ministry template. */
+/** Format as dd/mm/yyyy in the Ethiopian calendar, matching the export template. */
 export function formatEthiopianDate(date: Date | string): string {
   const { year, month, day } = gregorianToEthiopian(date);
   const pad = (n: number) => String(n).padStart(2, "0");

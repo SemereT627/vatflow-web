@@ -8,8 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-brand text-brand-ink hover:opacity-90",
-        accent: "bg-accent text-accent-ink hover:opacity-90",
+        default: "bg-raised text-foreground hover:bg-[color-mix(in_srgb,var(--color-raised),var(--color-foreground)_8%)]",
         outline: "border border-line bg-surface text-foreground hover:bg-surface-2",
         ghost: "text-ink-soft hover:bg-surface-2 hover:text-foreground",
         destructive: "bg-critical-bg text-critical hover:opacity-80",

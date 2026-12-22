@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex h-full flex-col md:flex-row">
       <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto bg-panel md:mt-2.5 md:rounded-tl-2xl md:border-t md:border-l md:border-line">
         <Topbar />
         {children}
       </div>

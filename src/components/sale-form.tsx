@@ -230,11 +230,11 @@ export function SaleForm({
             </div>
 
             <div className="rounded-xl border border-line p-4">
-              <h3 className="mb-3 text-sm font-bold">Items sold</h3>
+              <h3 className="mb-3 text-sm font-medium">Items sold</h3>
 
               <div className="flex flex-wrap items-end gap-2">
                 <div className="min-w-40 flex-1">
-                  <label className="mb-1.5 block text-xs font-semibold text-ink-soft">Item</label>
+                  <label className="mb-1.5 block text-xs font-medium text-ink-soft">Item</label>
                   <Select value={selectedProductId} onValueChange={selectProduct}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select item…" />
@@ -249,7 +249,7 @@ export function SaleForm({
                   </Select>
                 </div>
                 <div className="w-24">
-                  <label className="mb-1.5 block text-xs font-semibold text-ink-soft">Quantity</label>
+                  <label className="mb-1.5 block text-xs font-medium text-ink-soft">Quantity</label>
                   <Input type="number" step="any" min="0" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
                 </div>
               </div>
@@ -257,13 +257,13 @@ export function SaleForm({
               {selectedProductId && (
                 <div className="mt-2 flex flex-wrap items-end gap-2 rounded-lg bg-surface-2 p-2.5">
                   <div className="min-w-40 flex-1">
-                    <label className="mb-1.5 block text-xs font-semibold text-ink-soft">
+                    <label className="mb-1.5 block text-xs font-medium text-ink-soft">
                       Name on receipt
                     </label>
                     <Input value={description} onChange={(e) => setDescription(e.target.value)} />
                   </div>
                   <div className="w-28">
-                    <label className="mb-1.5 block text-xs font-semibold text-ink-soft">Price</label>
+                    <label className="mb-1.5 block text-xs font-medium text-ink-soft">Price</label>
                     <Input type="number" step="any" min="0" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
                   </div>
                   <Button type="button" variant="outline" onClick={addLine}>
@@ -310,7 +310,7 @@ export function SaleForm({
               <button
                 type="button"
                 onClick={() => setShowBuyer((v) => !v)}
-                className="text-sm font-semibold text-ink-soft underline"
+                className="text-sm font-medium text-ink-soft underline"
               >
                 {showBuyer ? "Hide buyer details" : "Add buyer details (optional)"}
               </button>
@@ -360,8 +360,8 @@ export function SaleForm({
             </div>
 
             <div className="flex items-center justify-between rounded-lg bg-surface-2 px-4 py-3 text-sm">
-              <span className="font-semibold text-ink-soft">Total (incl. VAT)</span>
-              <span className="num text-base font-bold">{formatMoney(totals.valueAfterVat)} ETB</span>
+              <span className="font-medium text-ink-soft">Total (incl. VAT)</span>
+              <span className="num text-base font-medium">{formatMoney(totals.valueAfterVat)} ETB</span>
             </div>
 
             {serverError && <p className="text-sm text-critical">{serverError}</p>}

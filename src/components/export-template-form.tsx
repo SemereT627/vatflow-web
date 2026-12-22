@@ -75,7 +75,7 @@ export function ExportTemplateForm({ columns }: { columns: TemplateColumn[] }) {
         <DialogHeader>
           <DialogTitle>Export columns</DialogTitle>
           <DialogDescription>
-            This is today&apos;s Ministry of Revenue XLSX format. If it changes, or you need extra columns
+            This is the current XLSX format. If it changes, or you need extra columns
             for your own records, add, remove, or reorder them here.
           </DialogDescription>
         </DialogHeader>
@@ -85,11 +85,11 @@ export function ExportTemplateForm({ columns }: { columns: TemplateColumn[] }) {
             {fields.map((row, index) => (
               <div key={row.id} className="flex flex-col gap-2 rounded-lg border border-line p-2.5 sm:flex-row sm:items-end">
                 <div className="flex-1 space-y-1">
-                  <label className="block text-[11px] font-semibold text-ink-soft">Column header</label>
+                  <label className="block text-[11px] font-medium text-ink-soft">Column header</label>
                   <Input {...form.register(`columns.${index}.header` as const)} placeholder="e.g. VAT CATEGORY" />
                 </div>
                 <div className="space-y-1 sm:w-52">
-                  <label className="block text-[11px] font-semibold text-ink-soft">Data field</label>
+                  <label className="block text-[11px] font-medium text-ink-soft">Data field</label>
                   <Controller
                     control={form.control}
                     name={`columns.${index}.field`}

@@ -27,13 +27,13 @@ export function NavRows({ items }: { items: NavLink[] }) {
               aria-label={link.badge ? `${link.label} (${link.badge} pending review)` : undefined}
               aria-current={active ? "page" : undefined}
               className={`${navRowClass} ${
-                active ? "bg-surface-2 text-foreground" : "text-ink-soft hover:bg-surface-2/60 hover:text-foreground"
+                active ? "border-line bg-surface text-foreground" : "border-transparent text-ink-soft hover:bg-surface hover:text-foreground"
               }`}
             >
               {link.icon}
               <span className="truncate">{link.label}</span>
               {!!link.badge && (
-                <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-bold text-warn tabular-nums">
+                <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-medium text-warn tabular-nums">
                   {link.badge}
                 </span>
               )}
