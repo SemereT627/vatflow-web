@@ -21,9 +21,8 @@ export async function Topbar() {
 
   return (
     <header className="sticky top-0 z-10 flex flex-none items-center justify-between gap-3 bg-background/85 px-4 py-3 backdrop-blur-md md:px-8">
-      <Suspense>
-        <Breadcrumb />
-      </Suspense>
+      {/* No Suspense: it would hydrate late, and an early click would reload the page. */}
+      <Breadcrumb home={isAdmin ? "/admin/dashboard" : "/sales"} />
       <div className="flex flex-none items-center gap-2">
         <p className="mr-2 hidden text-xs text-ink-soft xl:block">
           {ethiopianMonthName(ec.month)} {ec.day}, {ec.year} E.C. · {formatGregorianDate(today)}

@@ -80,7 +80,7 @@ const CRUMBS: Record<string, string[]> = {
 };
 
 /** Home icon, section, then the current page as a filled chip. */
-export function Breadcrumb() {
+export function Breadcrumb({ home }: { home: string }) {
   const pathname = usePathname();
   const params = useSearchParams();
   const crumbs =
@@ -93,8 +93,12 @@ export function Breadcrumb() {
       <ol className="flex items-center gap-2 text-[13px] text-ink-soft">
         <li>
           <Link
-            href="/"
+            href={home}
             aria-label="Home"
+            // Already there: a click would only reload the page.
+            onNavigate={(e) => {
+              if (pathname === home && params.size === 0) e.preventDefault();
+            }}
             className="flex size-7 items-center justify-center rounded-md hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
           >
             <House className="size-4" />
