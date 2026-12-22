@@ -3,6 +3,8 @@
 
 /* `light:` utilities apply under the light theme (dark is the default). */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+/* `rail:` utilities apply while the sidebar is folded to icons (components/sidebar-toggle.tsx). */
+@custom-variant rail (&:where([data-sidebar="rail"] *));
 
 /* Board palette, sampled from the reference design: near-black greys, white text,
    colour only on column markers, tags and chart marks. */
@@ -32,6 +34,8 @@
   --warn-bg: #3d3018;
   --critical: #f58279;
   --critical-bg: #40211f;
+  /* Chart bars: quiet grey, 3:1 on a card; the hovered one turns --foreground. */
+  --chart: #717276;
   /* Column marker bars. */
   --mark-blue: #189cf7;
   --mark-orange: #f9a01c;
@@ -64,6 +68,7 @@
   --warn-bg: #fbecd0;
   --critical: #b02c20;
   --critical-bg: #fce3e0;
+  --chart: #8b8c91;
   --mark-green: #12b56a;
   color-scheme: light;
 }
@@ -90,6 +95,7 @@
   --color-warn-bg: var(--warn-bg);
   --color-critical: var(--critical);
   --color-critical-bg: var(--critical-bg);
+  --color-chart: var(--chart);
   --color-mark-blue: var(--mark-blue);
   --color-mark-orange: var(--mark-orange);
   --color-mark-violet: var(--mark-violet);

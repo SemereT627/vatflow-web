@@ -87,7 +87,7 @@ export function SalesTrend({ views, initial }: { views: TrendView[]; initial: st
                 className="flex h-full min-w-0 flex-1 items-end justify-center rounded-md px-0.5 focus-visible:outline-2 focus-visible:outline-brand-strong"
               >
                 <span
-                  className={`w-full max-w-5 rounded-t-[4px] bg-brand transition-opacity ${active !== null && active !== i ? "opacity-40" : ""}`}
+                  className={`w-full max-w-5 rounded-t-[4px] transition-colors ${active === i ? "bg-foreground" : "bg-chart"}`}
                   style={{ height: `${(b.value / top) * 100}%`, minHeight: b.value > 0 ? 2 : 0 }}
                 />
               </button>

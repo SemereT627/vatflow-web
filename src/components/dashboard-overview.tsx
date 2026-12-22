@@ -268,7 +268,7 @@ export async function DashboardOverview({ shopId, vatRate, rangeDays }: { shopId
               <li key={d.label} className="grid grid-cols-[2rem_1fr_2rem] items-center gap-2 text-xs" title={`${formatMoney(d.value)} ETB before VAT`}>
                 <span className="text-ink-soft">{d.label}</span>
                 <span className="h-2">
-                  <span className="block h-full rounded-r-[4px] bg-brand" style={{ width: `${share(d.value, weekdayMax)}%` }} />
+                  <span className="block h-full rounded-r-[4px] bg-chart" style={{ width: `${share(d.value, weekdayMax)}%` }} />
                 </span>
                 <span className="text-right tabular-nums">{Math.round(share(d.value, weekdays.total))}%</span>
               </li>

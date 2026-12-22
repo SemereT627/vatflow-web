@@ -56,16 +56,16 @@ export function UserMenu({
       {shopName ? (
         <DropdownMenuTrigger
           aria-label={`${shopName}, account menu for ${fullName}`}
-          className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
+          className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 rail:p-0.5 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
         >
           <span className="relative size-8 flex-none">
-            <Image src="/brand/logo.png" alt="" fill sizes="32px" className="object-contain" />
+            <Image src="/brand/logo-fold.png" alt="" fill sizes="32px" className="object-contain" />
           </span>
-          <span className="min-w-0 flex-1">
+          <span className="min-w-0 flex-1 rail:hidden">
             <span className="block text-[11px] leading-tight text-ink-soft">Shop</span>
             <span className="block truncate text-[13px] font-medium">{shopName}</span>
           </span>
-          <ChevronsUpDown className="size-4 flex-none text-ink-faint" />
+          <ChevronsUpDown className="size-4 flex-none text-ink-faint rail:hidden" />
         </DropdownMenuTrigger>
       ) : (
         <DropdownMenuTrigger
@@ -85,7 +85,7 @@ export function UserMenu({
       <DropdownMenuContent
         side={shopName ? "bottom" : "top"}
         align="start"
-        className="w-[var(--radix-dropdown-menu-trigger-width)]"
+        className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-52"
       >
         {shopName && (
           <div className="px-2.5 pt-1.5 pb-2">
