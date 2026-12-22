@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -52,10 +52,13 @@ export function SaleForm({
   products,
   vatRate,
   mode = "record",
+  trigger,
 }: {
   products: SaleableProduct[];
   vatRate: number;
   mode?: "record" | "import";
+  /** Button that opens the form, when the default one doesn't fit. */
+  trigger?: ReactNode;
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -175,10 +178,12 @@ export function SaleForm({
       }}
     >
       <DialogTrigger asChild>
-        <Button variant={mode === "import" ? "outline" : "default"}>
-          <Plus />
-          {mode === "import" ? "Import sale" : "New sale"}
-        </Button>
+        {trigger ?? (
+          <Button variant={mode === "import" ? "outline" : "default"}>
+            <Plus />
+            {mode === "import" ? "Import sale" : "New sale"}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>

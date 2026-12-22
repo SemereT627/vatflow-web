@@ -3,40 +3,44 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { RailTooltip, railTileClass } from "@/components/rail-tile";
+import { navRowClass } from "@/components/nav-row";
 
-/** badge: count shown on the link, e.g. receipts awaiting review. */
-export type NavLink = { href: string; label: string; icon: ReactNode; badge?: number };
-/** Mobile menu sections; the desktop rail ignores labels and dividers. */
-export type NavGroup = { label: string | null; divider?: boolean; items: NavLink[] };
+/** badge: count shown on the link, e.g. receipts awaiting review. exact: don't light up on sub-pages. */
+export type NavLink = { href: string; label: string; icon: ReactNode; badge?: number; exact?: boolean };
+/** A labelled group collapses in the sidebar and gets a heading in the mobile menu. */
+export type NavGroup = { label: string | null; items: NavLink[] };
 
-export function RailLinks({ items }: { items: NavLink[] }) {
+export const isActive = (pathname: string, link: NavLink) =>
+  pathname === link.href || (!link.exact && pathname.startsWith(link.href + "/"));
+
+export function NavRows({ items }: { items: NavLink[] }) {
   const pathname = usePathname();
 
   return (
-    <>
+    <ul className="space-y-0.5">
       {items.map((link) => {
-        const active = pathname === link.href || pathname.startsWith(link.href + "/");
+        const active = isActive(pathname, link);
         return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-label={link.badge ? `${link.label} (${link.badge} pending review)` : link.label}
-            aria-current={active ? "page" : undefined}
-            className={railTileClass(active)}
-          >
-            {/* Active marker: a short lime bar on the rail's left edge. */}
-            {active && <span className="absolute top-1/2 -left-4 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" />}
-            {link.icon}
-            {!!link.badge && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-bold text-background tabular-nums">
-                {link.badge}
-              </span>
-            )}
-            <RailTooltip>{link.label}</RailTooltip>
-          </Link>
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-label={link.badge ? `${link.label} (${link.badge} pending review)` : undefined}
+              aria-current={active ? "page" : undefined}
+              className={`${navRowClass} ${
+                active ? "bg-surface-2 text-foreground" : "text-ink-soft hover:bg-surface-2/60 hover:text-foreground"
+              }`}
+            >
+              {link.icon}
+              <span className="truncate">{link.label}</span>
+              {!!link.badge && (
+                <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-bold text-warn tabular-nums">
+                  {link.badge}
+                </span>
+              )}
+            </Link>
+          </li>
         );
       })}
-    </>
+    </ul>
   );
 }

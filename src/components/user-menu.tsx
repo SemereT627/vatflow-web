@@ -1,26 +1,28 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ChevronsUpDown, LogOut, Settings, UserRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 /**
- * Account menu: profile, shop settings for admins, and sign out. `avatar` is
- * the header's initials tile; `card` is the row in the mobile menu.
+ * Account menu: profile, shop settings for admins, and sign out. With
+ * `shopName` the trigger is the sidebar's shop card; without it, the account
+ * row in the mobile menu.
  */
 export function UserMenu({
   fullName,
   role,
   email,
-  variant = "card",
+  shopName,
   onNavigate,
 }: {
   fullName: string;
   role: "admin" | "seller" | string;
   /** Shown under the name; falls back to the role. */
   email?: string | null;
-  variant?: "card" | "avatar";
+  shopName?: string;
   /** Called before navigating — the mobile menu uses it to close itself. */
   onNavigate?: () => void;
 }) {
@@ -51,12 +53,19 @@ export function UserMenu({
 
   return (
     <DropdownMenu>
-      {variant === "avatar" ? (
+      {shopName ? (
         <DropdownMenuTrigger
-          aria-label={`Account menu for ${fullName}`}
-          className="flex size-10 flex-none items-center justify-center rounded-xl border border-line bg-surface text-[13px] font-semibold outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
+          aria-label={`${shopName}, account menu for ${fullName}`}
+          className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface p-2 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
         >
-          {initials}
+          <span className="relative size-8 flex-none">
+            <Image src="/brand/logo.png" alt="" fill sizes="32px" className="object-contain" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[11px] leading-tight text-ink-soft">Shop</span>
+            <span className="block truncate text-[13px] font-semibold">{shopName}</span>
+          </span>
+          <ChevronsUpDown className="size-4 flex-none text-ink-faint" />
         </DropdownMenuTrigger>
       ) : (
         <DropdownMenuTrigger
@@ -74,11 +83,11 @@ export function UserMenu({
         </DropdownMenuTrigger>
       )}
       <DropdownMenuContent
-        side={variant === "avatar" ? "bottom" : "top"}
-        align={variant === "avatar" ? "end" : "start"}
-        className={variant === "avatar" ? "w-56" : "w-[var(--radix-dropdown-menu-trigger-width)]"}
+        side={shopName ? "bottom" : "top"}
+        align="start"
+        className="w-[var(--radix-dropdown-menu-trigger-width)]"
       >
-        {variant === "avatar" && (
+        {shopName && (
           <div className="px-2.5 pt-1.5 pb-2">
             <div className="truncate text-sm font-semibold">{fullName}</div>
             {subtitle}
