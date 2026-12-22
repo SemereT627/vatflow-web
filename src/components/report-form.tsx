@@ -37,12 +37,12 @@ export function ReportForm() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Export monthly journal</DialogTitle>
-          <DialogDescription>Pick an Ethiopian month to download the XLSX in the Ministry of Revenue format.</DialogDescription>
+          <DialogDescription>Pick an Ethiopian month to download its VAT journal as an XLSX file.</DialogDescription>
         </DialogHeader>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink-soft">Month</label>
+            <label className="mb-1.5 block text-xs font-medium text-ink-soft">Month</label>
             <Select value={String(month)} onValueChange={(v) => setMonth(parseInt(v, 10))}>
               <SelectTrigger>
                 <SelectValue />
@@ -57,7 +57,7 @@ export function ReportForm() {
             </Select>
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-ink-soft">Year</label>
+            <label className="mb-1.5 block text-xs font-medium text-ink-soft">Year</label>
             <Input type="number" value={year} onChange={(e) => setYear(parseInt(e.target.value, 10))} />
           </div>
         </div>

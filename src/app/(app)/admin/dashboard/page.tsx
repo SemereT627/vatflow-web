@@ -48,16 +48,16 @@ export default async function AdminDashboardPage({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex-none px-4 pt-1 pb-3 md:px-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Receipts &amp; VAT</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Receipts &amp; VAT</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <nav aria-label="Dashboard views" className="flex max-w-full gap-1 overflow-x-auto">
+          <nav aria-label="Dashboard views" className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-background p-1">
             {tabs.map((t) => (
               <Link
                 key={t.label}
                 href={t.href}
                 aria-current={t.active ? "page" : undefined}
-                className={`flex h-8 flex-none items-center rounded-lg px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-strong ${
-                  t.active ? "bg-surface-2 text-foreground" : "text-ink-soft hover:text-foreground"
+                className={`flex h-7 flex-none items-center rounded-md px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-strong ${
+                  t.active ? "bg-surface-2 text-foreground" : "text-ink-faint hover:text-foreground"
                 }`}
               >
                 {t.label}
@@ -85,7 +85,7 @@ export default async function AdminDashboardPage({
       </div>
 
       {overview ? (
-        <DashboardOverview shopId={session.shop.id} rangeDays={parseRange(params.range)} />
+        <DashboardOverview shopId={session.shop.id} vatRate={session.shop.vat_rate} rangeDays={parseRange(params.range)} />
       ) : (
         <Board shopId={session.shop.id} vatRate={session.shop.vat_rate} series={series} oldestFirst={sort === "oldest"} />
       )}
@@ -123,10 +123,10 @@ function OptionMenu({
   const chosen = value ? options.find((o) => o.value === value)?.label : null;
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex h-8 items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 text-[13px] font-medium outline-none hover:border-ink-faint focus-visible:outline-2 focus-visible:outline-brand-strong">
+      <DropdownMenuTrigger className="flex h-8 items-center gap-2 rounded-lg bg-raised px-3 text-[13px] font-medium outline-none hover:text-ink-soft focus-visible:outline-2 focus-visible:outline-brand-strong">
         {icon}
         {label}
-        {chosen && <span className="text-brand-strong">{chosen}</span>}
+        {chosen && <span className="text-ink-soft">{chosen}</span>}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         {options.map((o) => (

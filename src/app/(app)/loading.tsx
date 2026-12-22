@@ -8,12 +8,7 @@ export default function Loading() {
       className="flex min-h-0 flex-1 animate-pulse flex-col gap-4 px-4 pt-2 pb-6 md:px-8"
     >
       <div className="h-8 w-48 rounded-lg bg-surface-2" />
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="h-28 rounded-2xl bg-surface" />
-        <div className="h-28 rounded-2xl bg-surface" />
-        <div className="h-28 rounded-2xl bg-surface" />
-      </div>
-      <div className="h-96 rounded-2xl bg-surface" />
+      <div className="h-96 flex-1 rounded-xl bg-surface" />
     </div>
   );
 }

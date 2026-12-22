@@ -176,7 +176,7 @@ export default function LoginPage() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--color-brand) 35%, transparent), transparent 55%), radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--color-accent) 28%, transparent), transparent 50%), var(--color-background)",
+              "radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--color-brand) 35%, transparent), transparent 55%), radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--color-mark-violet) 28%, transparent), transparent 50%), var(--color-background)",
           }}
         />
         <svg className="absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
@@ -322,7 +322,7 @@ function FlowCard({
       <div className="flex items-center gap-2">
         <span
           className={`flex h-7 w-7 items-center justify-center rounded-md ${
-            accent ? "bg-accent text-accent-ink" : "bg-brand text-brand-ink"
+            accent ? "bg-violet-bg text-violet" : "bg-brand text-brand-ink"
           }`}
         >
           {icon}

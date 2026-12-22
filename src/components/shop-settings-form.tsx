@@ -63,7 +63,7 @@ export function ShopSettingsForm({ shop }: { shop: Shop }) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="max-w-lg space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-sm"
+        className="max-w-lg space-y-4 rounded-xl border border-line bg-surface p-5"
       >
         <FormField
           control={form.control}
@@ -130,7 +130,7 @@ export function ShopSettingsForm({ shop }: { shop: Shop }) {
         </p>
 
         {serverError && <p className="text-sm text-critical">{serverError}</p>}
-        {saved && !serverError && !form.formState.isDirty && <p className="text-sm font-semibold text-good">Saved.</p>}
+        {saved && !serverError && !form.formState.isDirty && <p className="text-sm font-medium text-good">Saved.</p>}
 
         <Button type="submit" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting ? "Saving…" : "Save changes"}

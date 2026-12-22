@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Lexend, Geist_Mono, Noto_Sans_Ethiopic } from "next/font/google";
+import { Geist, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/components/query-provider";
 
-// Generic variable names (--font-body / --font-code) so swapping a family
-// only touches this file, never globals.css. Body is Lexend (Kiln uses Inter).
-const lexend = Lexend({
+// Generic variable names (--font-body / --font-ethiopic) so swapping a family
+// only touches this file, never globals.css. Body is Geist (Kiln uses Inter).
+const geist = Geist({
   variable: "--font-body",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-});
-
-// Lexend has no Ethiopic glyphs — give Amharic text a matching fallback.
+// Geist has no Ethiopic glyphs — give Amharic text a matching fallback.
 const notoEthiopic = Noto_Sans_Ethiopic({
   variable: "--font-ethiopic",
   subsets: ["ethiopic"],
@@ -23,7 +18,7 @@ const notoEthiopic = Noto_Sans_Ethiopic({
 
 export const metadata: Metadata = {
   title: "VatFlow",
-  description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
+  description: "Point-of-sale VAT recording and monthly VAT reporting.",
   icons: {
     icon: "/brand/icon.png",
     // Full-bleed square: iOS rounds the corners itself (transparent ones turn black).
@@ -31,13 +26,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "VatFlow",
-    description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
+    description: "Point-of-sale VAT recording and monthly VAT reporting.",
     images: ["/brand/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "VatFlow",
-    description: "Point-of-sale VAT recording and Ministry of Revenue reporting.",
+    description: "Point-of-sale VAT recording and monthly VAT reporting.",
     images: ["/brand/og-image.png"],
   },
 };
@@ -46,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lexend.variable} ${geistMono.variable} ${notoEthiopic.variable} h-full antialiased`}
+      className={`${geist.variable} ${notoEthiopic.variable} h-full antialiased`}
       // The script below may add data-theme before React hydrates.
       suppressHydrationWarning
     >

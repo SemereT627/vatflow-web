@@ -29,7 +29,7 @@ export function LocaleSwitcher() {
         <SelectTrigger
           aria-label="Language"
           title="Language"
-          className="size-10 justify-center rounded-xl bg-surface p-0 text-ink-soft hover:bg-surface-2 hover:text-foreground [&>svg:last-child]:hidden"
+          className="size-9 justify-center rounded-lg bg-surface p-0 text-ink-soft hover:bg-surface-2 hover:text-foreground [&>svg:last-child]:hidden"
         >
           <Globe className="size-4" />
           <span className="sr-only">
@@ -46,7 +46,7 @@ export function LocaleSwitcher() {
         </SelectContent>
       </Select>
       {notice && (
-        <div className="absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-soft shadow-lg">
+        <div className="absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-medium text-ink-soft shadow-lg">
           Amharic isn&apos;t wired up yet — coming soon.
         </div>
       )}

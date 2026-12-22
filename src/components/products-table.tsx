@@ -20,6 +20,7 @@ import {
   ProductStatusToggle,
   ProductActions,
 } from "@/components/product-row-actions";
+import { PageButton } from "@/components/page-button";
 import { TableSearchInput } from "@/components/table-search-input";
 import {
   Table,
@@ -103,7 +104,7 @@ export function ProductsTable({
 
   return (
     <>
-      <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-2xl border border-line bg-surface shadow-sm">
+      <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface">
         <div className="flex items-center border-b border-line px-4 py-3">
           <TableSearchInput
             value={searchInput}
@@ -132,7 +133,7 @@ export function ProductsTable({
                   <TableCell className="num text-ink-soft">
                     {p.machine_code ?? "—"}
                   </TableCell>
-                  <TableCell className="font-semibold">{p.name}</TableCell>
+                  <TableCell className="font-medium">{p.name}</TableCell>
                   <TableCell className="text-ink-soft">
                     {p.units?.short_code ?? "—"}
                   </TableCell>
@@ -156,7 +157,7 @@ export function ProductsTable({
                       </p>
                     ) : (
                       <>
-                        <p className="text-sm font-semibold">No products yet</p>
+                        <p className="text-sm font-medium">No products yet</p>
                         <p className="mt-1 text-sm text-ink-soft">
                           Add your first item above.
                         </p>
@@ -196,26 +197,5 @@ export function ProductsTable({
         </div>
       </div>
     </>
-  );
-}
-
-function PageButton({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled: boolean;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink-soft enabled:hover:bg-surface-2 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:text-ink-faint"
-    >
-      {children}
-    </button>
   );
 }

@@ -48,7 +48,7 @@ export async function Sidebar() {
     <>
       <MobileNav groups={groups} fullName={session.profile.full_name} role={session.profile.role} />
 
-      <aside className="hidden w-60 flex-none flex-col gap-4 overflow-y-auto border-r border-line bg-background p-3 md:sticky md:top-0 md:flex md:h-screen">
+      <aside className="hidden w-60 flex-none flex-col gap-4 overflow-y-auto p-3 md:sticky md:top-0 md:flex md:h-screen">
         <UserMenu
           shopName={session.shop.business_name}
           fullName={session.profile.full_name}
@@ -73,7 +73,7 @@ export async function Sidebar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Kiln (opens in a new tab)"
-                className={`${navRowClass} text-ink-soft hover:bg-surface-2/60 hover:text-foreground`}
+                className={`${navRowClass} border-transparent text-ink-soft hover:bg-surface hover:text-foreground`}
               >
                 <span className="relative size-4 flex-none">
                   <Image src="/brand/kiln-mark.png" alt="" fill sizes="16px" className="object-contain" />

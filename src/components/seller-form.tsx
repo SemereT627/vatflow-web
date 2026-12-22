@@ -95,7 +95,7 @@ export function SellerForm() {
               </DialogDescription>
             </DialogHeader>
             <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-background px-3 py-2.5">
-              <span className="num text-base font-semibold">{result.tempPassword}</span>
+              <span className="num text-base font-medium">{result.tempPassword}</span>
               <Button type="button" variant="outline" size="sm" onClick={copyPassword}>
                 {copied ? <Check className="h-3.5 w-3.5 text-good" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? "Copied" : "Copy"}

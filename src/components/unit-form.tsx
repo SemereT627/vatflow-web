@@ -183,7 +183,7 @@ function ViewRow({
 
   return (
     <TableRow>
-      <TableCell className="font-semibold">{unit.label}</TableCell>
+      <TableCell className="font-medium">{unit.label}</TableCell>
       <TableCell className="num text-ink-soft">{unit.short_code}</TableCell>
       <TableCell className="text-right">
         {isCustom ? (
@@ -191,14 +191,14 @@ function ViewRow({
             type="button"
             disabled={pending}
             onClick={toggleActive}
-            className={`rounded-full px-2 py-0.5 text-[11px] font-bold disabled:opacity-50 ${
+            className={`rounded-full px-2 py-0.5 text-[11px] font-medium disabled:opacity-50 ${
               unit.is_active ? "bg-good-bg text-good" : "bg-surface-2 text-ink-soft"
             }`}
           >
             {unit.is_active ? "Active" : "Inactive"}
           </button>
         ) : (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-bold text-ink-soft">Default</span>
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-soft">Default</span>
         )}
       </TableCell>
       <TableCell className="text-right">

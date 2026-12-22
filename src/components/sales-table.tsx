@@ -26,6 +26,7 @@ import {
 } from "@/lib/sales-query";
 import { SaleRowActions } from "@/components/sale-row-actions";
 import { SaleDetailDialog } from "@/components/sale-detail-dialog";
+import { PageButton } from "@/components/page-button";
 import { TableSearchInput } from "@/components/table-search-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -155,7 +156,7 @@ export function SalesTable({
   }, [stats.isSuccess, page, totalPages]);
 
   return (
-    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-2xl border border-line bg-surface shadow-sm">
+    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
         {isAdmin && (
           <div className="flex gap-0.5 rounded-lg border border-line bg-background p-0.5" role="tablist" aria-label="Review status">
@@ -175,7 +176,7 @@ export function SalesTable({
                   role="tab"
                   aria-selected={active}
                   onClick={() => goToPage(1, { review: tab.key })}
-                  className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold ${
+                  className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
                     active ? "bg-surface-2 text-foreground" : "text-ink-soft hover:text-foreground"
                   }`}
                 >
@@ -199,7 +200,7 @@ export function SalesTable({
             value={series || "all"}
             onValueChange={(v) => goToPage(1, { series: v === "all" ? "" : (v as ReceiptSeries) })}
           >
-            <SelectTrigger className="w-36" aria-label="Receipt type">
+            <SelectTrigger className="w-36 border-transparent bg-raised" aria-label="Receipt type">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -212,7 +213,7 @@ export function SalesTable({
             value={String(periodMonth)}
             onValueChange={(v) => goToPage(1, { period: v === "0" ? "" : `${periodYear}-${v}` })}
           >
-            <SelectTrigger className="w-36" aria-label="Month">
+            <SelectTrigger className="w-36 border-transparent bg-raised" aria-label="Month">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -229,7 +230,7 @@ export function SalesTable({
               value={String(periodYear)}
               onValueChange={(v) => goToPage(1, { period: `${v}-${periodMonth}` })}
             >
-              <SelectTrigger className="w-24" aria-label="Year (E.C.)">
+              <SelectTrigger className="w-24 border-transparent bg-raised" aria-label="Year (E.C.)">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -250,7 +251,7 @@ export function SalesTable({
       </div>
       {periodMonth > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-line bg-surface-2 px-4 py-2.5 text-xs text-ink-soft">
-          <span className="font-bold text-foreground">
+          <span className="font-medium text-foreground">
             {ethiopianMonthName(periodMonth)} {periodYear}
             {series === "machine" && " · Machine"}
             {series === "handwritten" && " · Handwritten"}
@@ -264,13 +265,13 @@ export function SalesTable({
                 {periodTotals.data.receipts} receipt{periodTotals.data.receipts === 1 ? "" : "s"}
               </span>
               <span>
-                Before VAT <span className="num font-semibold text-foreground">{formatMoney(periodTotals.data.beforeVat)} ETB</span>
+                Before VAT <span className="num font-medium text-foreground">{formatMoney(periodTotals.data.beforeVat)} ETB</span>
               </span>
               <span>
-                VAT <span className="num font-semibold text-foreground">{formatMoney(periodTotals.data.vat)} ETB</span>
+                VAT <span className="num font-medium text-foreground">{formatMoney(periodTotals.data.vat)} ETB</span>
               </span>
               <span>
-                After VAT <span className="num text-sm font-bold text-foreground">{formatMoney(periodTotals.data.afterVat)} ETB</span>
+                After VAT <span className="num text-sm font-medium text-foreground">{formatMoney(periodTotals.data.afterVat)} ETB</span>
               </span>
               <span className="text-ink-faint">Voided receipts excluded</span>
             </>
@@ -308,17 +309,17 @@ export function SalesTable({
                   className={`cursor-pointer ${voided ? "opacity-60" : ""}`}
                   onClick={() => setDetailSaleId(sale.id)}
                 >
-                  <TableCell className="font-semibold">
+                  <TableCell className="font-medium">
                     #{sale.vat_receipt_number}
                     {sale.review_status === "pending" && !voided && (
-                      <span className="ml-2 rounded-full bg-warn-bg px-2 py-0.5 text-[11px] font-bold text-warn">
+                      <span className="ml-2 rounded-full bg-warn-bg px-2 py-0.5 text-[11px] font-medium text-warn">
                         Pending review
                       </span>
                     )}
                     {sale.review_status === "rejected" && !voided && (
                       <span
                         title={sale.review_note ?? undefined}
-                        className="ml-2 rounded-full bg-critical-bg px-2 py-0.5 text-[11px] font-bold text-critical"
+                        className="ml-2 rounded-full bg-critical-bg px-2 py-0.5 text-[11px] font-medium text-critical"
                       >
                         Rejected
                       </span>
@@ -326,7 +327,7 @@ export function SalesTable({
                     {voided && (
                       <span
                         title={sale.voided_reason ?? undefined}
-                        className="ml-2 rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-bold text-ink-soft"
+                        className="ml-2 rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-soft"
                       >
                         Voided
                       </span>
@@ -341,7 +342,7 @@ export function SalesTable({
                   <TableCell className="text-ink-soft">
                     {sale.buyer_name ?? "Walk-in customer"}
                   </TableCell>
-                  <TableCell className="num text-right font-semibold">
+                  <TableCell className="num text-right font-medium">
                     {formatMoney(totalAfterVat)} ETB
                   </TableCell>
                   {isAdmin && (
@@ -409,26 +410,5 @@ export function SalesTable({
         onOpenChange={(open) => !open && setDetailSaleId(null)}
       />
     </div>
-  );
-}
-
-function PageButton({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled: boolean;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink-soft enabled:hover:bg-surface-2 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:text-ink-faint"
-    >
-      {children}
-    </button>
   );
 }

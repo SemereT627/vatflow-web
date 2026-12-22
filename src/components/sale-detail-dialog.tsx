@@ -75,7 +75,7 @@ export function SaleDetailDialog({
           <div className="min-w-0 space-y-4">
             {sale.review_status === "rejected" && sale.review_note && (
               <div className="rounded-lg border border-critical/30 bg-critical-bg px-3 py-2.5 text-sm">
-                <span className="font-semibold text-critical">Sent back to the seller: </span>
+                <span className="font-medium text-critical">Sent back to the seller: </span>
                 {sale.review_note}
               </div>
             )}
@@ -103,7 +103,7 @@ export function SaleDetailDialog({
             <div className="min-w-0 overflow-x-auto rounded-lg border border-line">
               <table className="w-full min-w-120 text-sm">
                 <thead className="border-b border-line bg-surface-2">
-                  <tr className="text-left text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">
+                  <tr className="text-left text-xs font-medium text-ink-faint">
                     <th className="px-3 py-2">Item</th>
                     <th className="px-3 py-2 text-right">Qty</th>
                     <th className="px-3 py-2 text-right">Price</th>
@@ -127,7 +127,7 @@ export function SaleDetailDialog({
                       <td className="num px-3 py-2 text-right">
                         {formatMoney(item.vat)}
                       </td>
-                      <td className="num px-3 py-2 text-right font-semibold">
+                      <td className="num px-3 py-2 text-right font-medium">
                         {formatMoney(item.value_after_vat)}
                       </td>
                     </tr>
@@ -139,13 +139,13 @@ export function SaleDetailDialog({
             <div className="flex flex-wrap justify-end gap-x-6 gap-y-1 text-sm">
               <span className="text-ink-soft">
                 VAT collected:{" "}
-                <span className="num font-semibold text-foreground">
+                <span className="num font-medium text-foreground">
                   {formatMoney(totalVat)} ETB
                 </span>
               </span>
               <span className="text-ink-soft">
                 Total:{" "}
-                <span className="num font-semibold text-foreground">
+                <span className="num font-medium text-foreground">
                   {formatMoney(totalAfterVat)} ETB
                 </span>
               </span>
@@ -164,7 +164,7 @@ export function SaleDetailDialog({
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">
+      <p className="text-xs font-medium text-ink-faint">
         {label}
       </p>
       <p className="wrap-break-word font-medium">{value}</p>
@@ -207,7 +207,7 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
       </p>
       {rejecting && (
         <div className="space-y-1.5">
-          <label htmlFor="review-note" className="text-xs font-semibold">
+          <label htmlFor="review-note" className="text-xs font-medium">
             What should the seller fix?
           </label>
           <textarea
@@ -217,7 +217,7 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
             rows={3}
             autoFocus
             placeholder="e.g. Quantity on line 2 should be 12.5 m², not 125"
-            className="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm outline-none focus-visible:border-brand-strong"
+            className="w-full rounded-lg border border-ink-faint/30 bg-background px-3 py-2 text-sm outline-none focus-visible:border-brand-strong"
           />
         </div>
       )}

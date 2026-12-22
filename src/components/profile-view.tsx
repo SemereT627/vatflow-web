@@ -76,11 +76,11 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8">
+    <section className="grid gap-4 rounded-xl border border-line bg-surface p-5 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-8">
       <div>
         <div className="flex items-center gap-2">
           <Icon className="h-4 w-4 text-ink-soft" />
-          <h2 className="text-base font-bold">{title}</h2>
+          <h2 className="text-base font-medium">{title}</h2>
         </div>
         <p className="mt-1 text-sm text-ink-soft">{description}</p>
       </div>
@@ -93,7 +93,7 @@ function StatusLine({ error, success }: { error: string | null; success: string 
   return (
     <div className="min-h-5 text-sm" role="status" aria-live="polite">
       {error && <p className="font-medium text-critical">{error}</p>}
-      {!error && success && <p className="font-semibold text-good">{success}</p>}
+      {!error && success && <p className="font-medium text-good">{success}</p>}
     </div>
   );
 }
@@ -214,16 +214,16 @@ export function ProfileView({
   return (
     <div className="space-y-4">
       {/* Account summary */}
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm">
-        <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-surface-2 font-heading text-base font-bold">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-surface p-5">
+        <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-surface-2 font-heading text-base font-medium">
           {initials}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-base font-bold">{initialName}</div>
+          <div className="truncate text-base font-medium">{initialName}</div>
           <div className="truncate text-sm text-ink-soft">{email}</div>
         </div>
         <div className="flex flex-col items-start gap-1 sm:items-end">
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-bold">
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium">
             <span className="capitalize">{role}</span> · {shopName}
           </span>
           <span className="text-xs text-ink-soft">Member since {formatDate(createdAt)}</span>
@@ -294,8 +294,8 @@ export function ProfileView({
           <div className="flex items-start justify-between gap-3 rounded-lg border border-line bg-background p-4">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-semibold">Authenticator app</span>
-                <span className="rounded-full bg-good-bg px-2 py-0.5 text-[11px] font-bold text-good">On</span>
+                <span className="font-medium">Authenticator app</span>
+                <span className="rounded-full bg-good-bg px-2 py-0.5 text-[11px] font-medium text-good">On</span>
               </div>
               <p className="mt-1 text-sm text-ink-soft">
                 {factor ? `Added ${formatDate(factor.created_at)}` : "Set up when you signed in."}
@@ -322,8 +322,8 @@ export function ProfileView({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold">{device?.label ?? "This device"}</span>
-                <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-ink-soft">
+                <span className="font-medium">{device?.label ?? "This device"}</span>
+                <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-ink-soft">
                   This device
                 </span>
               </div>

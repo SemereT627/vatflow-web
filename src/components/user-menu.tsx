@@ -63,7 +63,7 @@ export function UserMenu({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[11px] leading-tight text-ink-soft">Shop</span>
-            <span className="block truncate text-[13px] font-semibold">{shopName}</span>
+            <span className="block truncate text-[13px] font-medium">{shopName}</span>
           </span>
           <ChevronsUpDown className="size-4 flex-none text-ink-faint" />
         </DropdownMenuTrigger>
@@ -72,11 +72,11 @@ export function UserMenu({
           className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left outline-none transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand-strong data-[state=open]:bg-surface-2"
           aria-label={`Account menu for ${fullName}`}
         >
-          <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand-strong ring-1 ring-brand/15">
+          <div className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-raised text-xs font-medium">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold">{fullName}</div>
+            <div className="truncate text-sm font-medium">{fullName}</div>
             {subtitle}
           </div>
           <ChevronsUpDown className="ml-auto h-4 w-4 flex-none text-ink-soft" />
@@ -89,7 +89,7 @@ export function UserMenu({
       >
         {shopName && (
           <div className="px-2.5 pt-1.5 pb-2">
-            <div className="truncate text-sm font-semibold">{fullName}</div>
+            <div className="truncate text-sm font-medium">{fullName}</div>
             {subtitle}
           </div>
         )}

@@ -101,7 +101,7 @@ export function SessionTimeout() {
           <AlertDialogTitle>Still there?</AlertDialogTitle>
           <AlertDialogDescription>
             You&apos;ll be signed out in{" "}
-            <span className="font-semibold tabular-nums text-foreground">
+            <span className="font-medium tabular-nums text-foreground">
               {minutes}:{String(seconds).padStart(2, "0")}
             </span>{" "}
             because you&apos;ve been inactive for a while.

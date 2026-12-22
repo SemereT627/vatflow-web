@@ -176,7 +176,7 @@ export function periodTotalsKey(shopId: string, filters: SalesFilters) {
 
 /**
  * Totals of the receipts the Sales page filters currently match, voided ones
- * excluded — with only a month picked, the same set the Ministry export covers.
+ * excluded — with only a month picked, the same set the monthly export covers.
  */
 export async function fetchPeriodTotals(
   shopId: string,

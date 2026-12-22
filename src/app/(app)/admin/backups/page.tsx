@@ -54,7 +54,7 @@ export default async function BackupsPage() {
     <div className="px-4 pt-2 pb-6 md:px-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Backups</h1>
+          <h1 className="text-2xl font-medium tracking-tight">Backups</h1>
           <p className="mt-0.5 max-w-xl text-sm text-ink-soft">
             Every night at 03:00 every table is saved to a private Vercel Blob store, outside Supabase. Kept 30 days.
             Holds every shop&apos;s data, so only VatFlow owners see this page. Login accounts aren&apos;t included.
@@ -76,7 +76,7 @@ export default async function BackupsPage() {
         </p>
       )}
 
-      <div className="rounded-2xl border border-line bg-surface shadow-sm">
+      <div className="rounded-xl border border-line bg-surface">
         <Table>
           <TableHeader>
             <TableRow>
@@ -98,7 +98,7 @@ export default async function BackupsPage() {
                   <TableCell className="text-right">
                     <a
                       href={`/api/admin/backups/download?path=${encodeURIComponent(b.pathname)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-strong hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-strong hover:underline"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download

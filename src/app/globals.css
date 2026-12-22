@@ -4,106 +4,99 @@
 /* `light:` utilities apply under the light theme (dark is the default). */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
+/* Board palette, sampled from the reference design: near-black greys, white text,
+   colour only on column markers, tags and chart marks. */
 :root {
-  /* "Pulse" dark: near-black page, #141414 cards, lime as the only accent. */
-  --background: #0d0d0f;
-  --foreground: #f4f4f2;
-  --surface: #141414;
-  --surface-2: #1b1b1a;
-  --line: rgb(255 255 255 / 0.07);
-  --ink-soft: #9d9d9a;
-  --ink-faint: #6a6a67;
-  --brand: #9cea36;
-  --brand-ink: #0e1802;
-  /* Lime used as text or an outline (fills keep --brand). */
-  --brand-strong: #9cea36;
-  --accent: #9cea36;
-  --accent-ink: #0e1802;
-  /* Ranked series (top products): lime, olive, then greys. */
-  --s1: #9cea36;
-  --s2: #8a9a2c;
-  --s3: #5c5d58;
-  --s4: #474844;
-  --s5: #3a3b37;
-  --s6: #2e2f2c;
-  /* Heatmap steps, empty to high. */
-  --heat-0: #1d1d1d;
-  --heat-1: #2a2e14;
-  --heat-2: #48501e;
-  --heat-3: #6f8f2e;
-  --heat-4: #9cea36;
-  --good: #9cea36;
-  --good-bg: #262d14;
-  --warn: #d9a441;
-  --warn-bg: #3a2e12;
-  --critical: #e5584a;
-  --critical-bg: #321b15;
-  /* Faint lime wash behind summary boxes. */
-  --glow: #1d1f14;
+  /* Sidebar and column wells. */
+  --background: #111214;
+  /* Main area, one step up from the sidebar. */
+  --panel: #141517;
+  --foreground: #feffff;
+  /* Cards; then active tabs, badges and hovers; then buttons. */
+  --surface: #191a1c;
+  --surface-2: #252628;
+  --raised: #2b2c30;
+  --line: #252628;
+  --ink-soft: #a0a1a3;
+  --ink-faint: #8a8b8d;
+  --brand: #189cf7;
+  --brand-ink: #06121f;
+  /* Blue used as text or a focus ring (fills keep --brand). */
+  --brand-strong: #47adf9;
+  --info-bg: #182c45;
+  --violet: #9585f2;
+  --violet-bg: #252338;
+  --good: #3fe09a;
+  --good-bg: #16352a;
+  --warn: #ecc07b;
+  --warn-bg: #3d3018;
+  --critical: #f58279;
+  --critical-bg: #40211f;
+  /* Column marker bars. */
+  --mark-blue: #189cf7;
+  --mark-orange: #f9a01c;
+  --mark-violet: #6750f5;
+  --mark-green: #1afa91;
+  --mark-red: #f0564a;
   color-scheme: dark;
 }
 
-/* Light "Pulse": same lime fills with dark ink on them; anything lime that is
-   read as text or a focus ring uses --brand-strong, dark enough for white. */
+/* The same steps for a light theme (the reference only has dark). */
 :root[data-theme="light"] {
-  --background: #f3f3ef;
-  --foreground: #161616;
+  --background: #f0f0f2;
+  --panel: #f8f8f9;
+  --foreground: #151618;
   --surface: #ffffff;
-  --surface-2: #ecece7;
-  --line: rgb(0 0 0 / 0.08);
-  --ink-soft: #62625d;
-  --ink-faint: #8a8a84;
-  --brand-strong: #377309;
-  --s1: #5aa514;
-  --s2: #8a9a2c;
-  --s3: #8f8f89;
-  --s4: #a9a9a3;
-  --s5: #c2c2bc;
-  --s6: #d6d6d0;
-  --heat-0: #ecece7;
-  --heat-1: #dcefc2;
-  --heat-2: #bfe28f;
-  --heat-3: #8ccc45;
-  --heat-4: #5aa514;
-  --good: #377309;
-  --good-bg: #e5f3cf;
-  --warn: #855a04;
-  --warn-bg: #f7ecd2;
-  --critical: #b3321f;
-  --critical-bg: #fbe4e0;
-  --glow: #edf5df;
+  --surface-2: #ebebee;
+  --raised: #e3e3e7;
+  --line: #e2e2e6;
+  --ink-soft: #595a60;
+  --ink-faint: #696a70;
+  --brand: #0b7fd4;
+  --brand-ink: #ffffff;
+  --brand-strong: #0a65aa;
+  --info-bg: #dcedfb;
+  --violet: #5440c9;
+  --violet-bg: #e8e5fb;
+  --good: #0b6b41;
+  --good-bg: #d9f4e6;
+  --warn: #7f5304;
+  --warn-bg: #fbecd0;
+  --critical: #b02c20;
+  --critical-bg: #fce3e0;
+  --mark-green: #12b56a;
   color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-panel: var(--panel);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-raised: var(--raised);
   --color-line: var(--line);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-brand-strong: var(--brand-strong);
-  --color-glow: var(--glow);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-s1: var(--s1);
-  --color-s2: var(--s2);
-  --color-s3: var(--s3);
-  --color-s4: var(--s4);
-  --color-s5: var(--s5);
-  --color-s6: var(--s6);
+  --color-info-bg: var(--info-bg);
+  --color-violet: var(--violet);
+  --color-violet-bg: var(--violet-bg);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
   --color-critical: var(--critical);
   --color-critical-bg: var(--critical-bg);
+  --color-mark-blue: var(--mark-blue);
+  --color-mark-orange: var(--mark-orange);
+  --color-mark-violet: var(--mark-violet);
+  --color-mark-green: var(--mark-green);
+  --color-mark-red: var(--mark-red);
   --font-sans: var(--font-body), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-body), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
-  --font-data: var(--font-code), ui-monospace, monospace;
 }
 
 body {
@@ -117,13 +110,7 @@ h1, h2, h3 {
 }
 
 .num {
-  font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
-}
-
-/* Diagonal hatch in the current text colour (inactive bars), as in Kiln. */
-.bg-hatch {
-  background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 7px);
 }
 
 /* Theme switch (components/theme-toggle.tsx), as in Kiln: the new theme grows

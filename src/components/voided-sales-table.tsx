@@ -17,6 +17,7 @@ import {
   type VoidedSaleRow,
 } from "@/lib/voided-sales-query";
 import { SaleRowActions } from "@/components/sale-row-actions";
+import { PageButton } from "@/components/page-button";
 import { TableSearchInput } from "@/components/table-search-input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -83,7 +84,7 @@ export function VoidedSalesTable({
   const rangeEnd = Math.min(from + rows.length, total);
 
   return (
-    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-2xl border border-line bg-surface shadow-sm">
+    <div className="mt-6 flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-surface">
       <div className="flex items-center border-b border-line px-4 py-3">
         <TableSearchInput value={searchInput} onChange={setSearchInput} placeholder="Search voided sales…" />
       </div>
@@ -109,10 +110,10 @@ export function VoidedSalesTable({
               const totalAfterVat = sale.sale_items.reduce((sum, item) => sum + item.value_after_vat, 0);
               return (
                 <TableRow key={sale.id}>
-                  <TableCell className="font-semibold">#{sale.vat_receipt_number}</TableCell>
+                  <TableCell className="font-medium">#{sale.vat_receipt_number}</TableCell>
                   <TableCell className="text-ink-soft">{formatEthiopianDate(sale.sale_date)}</TableCell>
                   <TableCell className="text-ink-soft">{sale.buyer_name ?? "Walk-in customer"}</TableCell>
-                  <TableCell className="num text-right font-semibold">{formatMoney(totalAfterVat)} ETB</TableCell>
+                  <TableCell className="num text-right font-medium">{formatMoney(totalAfterVat)} ETB</TableCell>
                   <TableCell className="max-w-[220px] truncate text-ink-soft" title={sale.voided_reason ?? undefined}>
                     {sale.voided_reason ?? "—"}
                   </TableCell>
@@ -155,26 +156,5 @@ export function VoidedSalesTable({
         </div>
       </div>
     </div>
-  );
-}
-
-function PageButton({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled: boolean;
-  children: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink-soft enabled:hover:bg-surface-2 enabled:hover:text-foreground disabled:cursor-not-allowed disabled:text-ink-faint"
-    >
-      {children}
-    </button>
   );
 }

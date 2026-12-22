@@ -24,12 +24,12 @@ export function MobileNav({
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 md:hidden">
+    <div className="flex items-center justify-between border-b border-line px-4 py-3 md:hidden">
       <div className="flex items-center gap-2.5">
         <div className="relative h-8 w-8 flex-none">
           <Image src="/brand/logo.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
         </div>
-        <div className="font-heading text-base font-bold leading-none">VatFlow</div>
+        <div className="font-heading text-base font-medium leading-none">VatFlow</div>
       </div>
 
       <div className="flex items-center gap-2">
@@ -53,7 +53,7 @@ export function MobileNav({
                   <Image src="/brand/logo.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
                 </div>
                 <div>
-                  <div className="font-heading text-base font-bold leading-none">VatFlow</div>
+                  <div className="font-heading text-base font-medium leading-none">VatFlow</div>
                   <div className="text-[11px] text-ink-soft">Ledger &amp; VAT desk</div>
                 </div>
               </div>
@@ -62,7 +62,7 @@ export function MobileNav({
                 {groups.map((group, i) => (
                   <div key={group.label ?? `top-${i}`} className={i > 0 ? "mt-4 border-t border-line pt-4" : ""}>
                     {group.label && (
-                      <div className="mb-1.5 px-2.5 text-[11px] font-bold uppercase tracking-wide text-ink-faint">
+                      <div className="mb-1.5 px-2.5 text-xs font-medium text-ink-faint">
                         {group.label}
                       </div>
                     )}
@@ -74,9 +74,9 @@ export function MobileNav({
                             key={link.href}
                             href={link.href}
                             onClick={() => setOpen(false)}
-                            className={`flex items-center gap-2.5 rounded-r-lg border-l-2 py-2.5 pl-2 pr-2.5 text-sm font-semibold ${
+                            className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2.5 text-sm font-medium ${
                               active
-                                ? "border-brand-strong bg-[color-mix(in_srgb,var(--color-brand)_14%,transparent)] text-brand-strong"
+                                ? "border-line bg-surface-2 text-foreground"
                                 : "border-transparent text-ink-soft hover:bg-surface-2 hover:text-foreground"
                             }`}
                           >
@@ -85,7 +85,7 @@ export function MobileNav({
                             </span>
                             {link.label}
                             {!!link.badge && (
-                              <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-warn">
+                              <span className="ml-auto rounded-full bg-warn-bg px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-warn">
                                 {link.badge}
                               </span>
                             )}
