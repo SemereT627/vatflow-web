@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/lib/session";
-import { SaleForm, type SaleableProduct } from "@/components/sale-form";
+import { SaleForm } from "@/components/sale-form";
+import { loadSaleableProducts } from "@/lib/products-server";
 import { SalesTable } from "@/components/sales-table";
 import { MACHINE_PATTERN, SALES_PAGE_SIZE, SALE_ROW_COLUMNS, parseSeries, periodRange, type ReviewFilter, type SaleRow } from "@/lib/sales-query";
 
@@ -47,28 +48,15 @@ export default async function SalesPage({
     rowsQuery = rowsQuery.not("vat_receipt_number", "like", MACHINE_PATTERN);
   }
 
-  const [{ count: totalCount }, { data: sales }, { data: products }] = await Promise.all([
+  const [{ count: totalCount }, { data: sales }, saleableProducts] = await Promise.all([
     countQuery,
     rowsQuery
       .order("sale_date", { ascending: false })
       .order("vat_receipt_number", { ascending: false })
       .order("created_at", { ascending: false })
       .range(from, to),
-    supabase
-      .from("products")
-      .select("id, name, unit_price_before_vat, unit_of_measure, units(short_code)")
-      .eq("shop_id", session.shop.id)
-      .eq("is_active", true)
-      .order("name"),
+    loadSaleableProducts(session.shop.id),
   ]);
-
-  const saleableProducts = (products ?? []).map((p) => ({
-    id: p.id,
-    name: p.name,
-    unit_price_before_vat: p.unit_price_before_vat,
-    unit_of_measure: p.unit_of_measure,
-    unit_short_code: (p.units as unknown as { short_code: string } | null)?.short_code ?? "—",
-  })) satisfies SaleableProduct[];
 
   const rows = (sales ?? []) as unknown as SaleRow[];
   const total = totalCount ?? 0;

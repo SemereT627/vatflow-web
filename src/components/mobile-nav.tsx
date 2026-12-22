@@ -9,7 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
 import { KilnLink } from "@/components/kiln-link";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import type { NavGroup } from "@/components/nav-links";
+import { isActive, type NavGroup } from "@/components/nav-links";
 
 export function MobileNav({
   groups,
@@ -68,7 +68,7 @@ export function MobileNav({
                     )}
                     <div className="flex flex-col gap-0.5">
                       {group.items.map((link) => {
-                        const active = pathname === link.href || pathname.startsWith(link.href + "/");
+                        const active = isActive(pathname, link);
                         return (
                           <Link
                             key={link.href}

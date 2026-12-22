@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { CalendarDays, Search } from "lucide-react";
+import { CalendarDays, ChevronRight, House, Search } from "lucide-react";
+import Link from "next/link";
 import { RANGE_OPTIONS, parseRange } from "@/lib/dashboard";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -22,15 +23,16 @@ export function HeaderSearch() {
   }, []);
 
   return (
-    <form action="/sales" role="search" className="relative hidden lg:block">
-      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
+    <form action="/sales" role="search" className="relative">
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
       <input
         ref={ref}
         name="q"
         type="search"
-        aria-label="Search receipts"
-        placeholder="Search receipts, buyers or TIN"
-        className="h-10 w-72 rounded-xl border border-line bg-surface pr-10 pl-10 text-[13px] placeholder:text-ink-faint focus:border-brand-strong/60 focus:outline-none xl:w-80"
+        aria-label="Search receipts, buyers or TIN"
+        title="Search receipts, buyers or TIN"
+        placeholder="Search"
+        className="h-9 w-full rounded-lg border border-line bg-surface pr-9 pl-9 text-[13px] placeholder:text-ink-faint focus:border-brand-strong/60 focus:outline-none"
       />
       <kbd className="pointer-events-none absolute top-1/2 right-2.5 flex size-5 -translate-y-1/2 items-center justify-center rounded-md border border-line font-sans text-[11px] text-ink-faint">
         /
@@ -39,18 +41,18 @@ export function HeaderSearch() {
   );
 }
 
-/** "Last 30 days" picker; only the dashboard has a range. */
+/** "Last 30 days" picker; only the dashboard's Overview has a range. */
 export function RangeSelect() {
   const pathname = usePathname();
   const params = useSearchParams();
   const router = useRouter();
-  if (pathname !== "/admin/dashboard") return null;
+  if (pathname !== "/admin/dashboard" || params.get("view") !== "overview") return null;
 
   return (
-    <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?range=${v}`)}>
+    <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?view=overview&range=${v}`)}>
       <SelectTrigger
         aria-label="Date range"
-        className="h-10 w-auto gap-2 rounded-xl bg-surface px-3.5 text-[13px] font-medium [&>svg:last-child]:ml-2"
+        className="h-9 w-auto gap-2 rounded-lg bg-surface px-3 text-[13px] font-medium [&>svg:last-child]:ml-2"
       >
         <CalendarDays className="size-4 text-ink-soft" aria-hidden="true" />
         <SelectValue />
@@ -63,5 +65,54 @@ export function RangeSelect() {
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+const CRUMBS: Record<string, string[]> = {
+  "/sales": ["Sales"],
+  "/admin/products": ["Products"],
+  "/admin/sellers": ["Sellers"],
+  "/admin/settings": ["Shop settings"],
+  "/admin/reports": ["Reports", "Monthly journal"],
+  "/admin/reports/voided": ["Reports", "Voided sales"],
+  "/admin/backups": ["Reports", "Backups"],
+  "/profile": ["Profile"],
+};
+
+/** Home icon, section, then the current page as a filled chip. */
+export function Breadcrumb() {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const crumbs =
+    pathname === "/admin/dashboard"
+      ? ["Dashboard", params.get("view") === "overview" ? "Overview" : "Board"]
+      : (CRUMBS[pathname] ?? []);
+
+  return (
+    <nav aria-label="Breadcrumb" className="min-w-0">
+      <ol className="flex items-center gap-2 text-[13px] text-ink-soft">
+        <li>
+          <Link
+            href="/"
+            aria-label="Home"
+            className="flex size-7 items-center justify-center rounded-md hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand-strong"
+          >
+            <House className="size-4" />
+          </Link>
+        </li>
+        {crumbs.map((c, i) => (
+          <li key={c} className="flex min-w-0 items-center gap-2">
+            <ChevronRight className="size-3.5 flex-none text-ink-faint" aria-hidden="true" />
+            {i === crumbs.length - 1 ? (
+              <span aria-current="page" className="truncate rounded-md bg-surface-2 px-2 py-1 font-medium text-foreground">
+                {c}
+              </span>
+            ) : (
+              <span className="truncate">{c}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
