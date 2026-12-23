@@ -66,7 +66,7 @@ function StatCard({ label, now, before, format, href, versus }: Stat & { versus:
     <Link href={href} className={`${cardClass} ${cardLinkClass} px-4 py-3.5`}>
       <span className="text-[13px] text-ink-soft">{label}</span>
       <span className="mt-1 flex items-center justify-between gap-2">
-        <span className="truncate text-2xl font-medium tracking-tight" title={formatMoney(now)}>
+        <span className="truncate text-2xl font-medium tracking-tight" title={format === etb ? `${formatMoney(now)} ETB` : undefined}>
           {format(now)}
         </span>
         <ChangePill current={now} previous={before} title={versus} />
