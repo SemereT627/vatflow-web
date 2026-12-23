@@ -59,12 +59,12 @@ export function HeaderSearch() {
   );
 }
 
-/** "Last 30 days" picker; only the dashboard's Overview has a range. */
+/** "Last 30 days" picker; only the dashboard has a range. */
 export function RangeSelect() {
   const pathname = usePathname();
   const params = useSearchParams();
   const router = useRouter();
-  if (pathname !== "/admin/dashboard" || params.get("view") === "board") return null;
+  if (pathname !== "/admin/dashboard") return null;
 
   return (
     <Select value={String(parseRange(params.get("range")))} onValueChange={(v) => router.push(`/admin/dashboard?range=${v}`)}>
@@ -87,6 +87,7 @@ export function RangeSelect() {
 }
 
 const CRUMBS: Record<string, string[]> = {
+  "/admin/dashboard": ["Dashboard", "Overview"],
   "/sales": ["Sales"],
   "/admin/products": ["Products"],
   "/admin/sellers": ["Sellers"],
@@ -101,10 +102,7 @@ const CRUMBS: Record<string, string[]> = {
 export function Breadcrumb({ home }: { home: string }) {
   const pathname = usePathname();
   const params = useSearchParams();
-  const crumbs =
-    pathname === "/admin/dashboard"
-      ? ["Dashboard", params.get("view") === "board" ? "Board" : "Overview"]
-      : (CRUMBS[pathname] ?? []);
+  const crumbs = CRUMBS[pathname] ?? [];
 
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
