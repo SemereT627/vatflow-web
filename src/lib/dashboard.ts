@@ -10,10 +10,7 @@ export function parseRange(value: string | null | undefined): RangeDays {
 
 export type DashboardSale = {
   id: string;
-  seller_id: string;
   sale_date: string;
-  vat_receipt_number: string;
-  client_id: string | null;
   items: { description: string; total_value: number; vat: number; value_after_vat: number }[];
 };
 
@@ -36,25 +33,17 @@ export function saleTotals(sale: DashboardSale) {
   );
 }
 
-/** Machine-issued receipt numbers are 8 digits; handwritten ones (power cuts) are shorter. */
-const isHandwritten = (sale: DashboardSale) => sale.vat_receipt_number.length !== 8;
-
 export function summarize(sales: DashboardSale[]) {
-  const sellers = new Set<string>();
   const products = new Set<string>();
-  const out = { net: 0, vat: 0, gross: 0, receipts: 0, mobile: 0, handwritten: 0, sellers: 0, products: 0 };
+  const out = { net: 0, vat: 0, gross: 0, receipts: 0, products: 0 };
   for (const sale of sales) {
     const t = saleTotals(sale);
     out.net += t.net;
     out.vat += t.vat;
     out.gross += t.gross;
     out.receipts += 1;
-    if (sale.client_id) out.mobile += 1;
-    if (isHandwritten(sale)) out.handwritten += 1;
-    sellers.add(sale.seller_id);
     for (const item of sale.items) products.add(item.description);
   }
-  out.sellers = sellers.size;
   out.products = products.size;
   return out;
 }
@@ -157,29 +146,6 @@ export function barsFor(sales: DashboardSale[], spans: Span[]): Bar[] {
       receipts: rows.length,
     };
   });
-}
-
-export const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-/** Sales before VAT by weekday (Monday first) over the last `weeks` weeks, this one included. */
-export function weekdayTotals(sales: DashboardSale[], today: string, weeks: number) {
-  const first = addDays(weekStart(today), -(weeks - 1) * 7);
-  const byDate = new Map<string, number>();
-  const byWeekday = WEEKDAYS.map((label) => ({ label, value: 0 }));
-  for (const sale of inSpan(sales, first, today)) {
-    const { net } = saleTotals(sale);
-    byDate.set(sale.sale_date, (byDate.get(sale.sale_date) ?? 0) + net);
-    byWeekday[(new Date(sale.sale_date + "T00:00:00Z").getUTCDay() + 6) % 7].value += net;
-  }
-  const [peak] = [...byDate].sort((a, b) => b[1] - a[1]);
-
-  return {
-    byWeekday,
-    total: byWeekday.reduce((sum, d) => sum + d.value, 0),
-    peak: peak ? longDate(peak[0]) : null,
-    daysWithSales: byDate.size,
-    days: (Date.parse(today) - Date.parse(first)) / 86_400_000 + 1,
-  };
 }
 
 export type ProductShare = { name: string; value: number };

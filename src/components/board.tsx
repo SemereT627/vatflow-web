@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { formatNumber } from "@/lib/utils";
 
-/** Parts shared by the receipt board and the Overview: column well, card, pill, progress ring. */
+/** Parts the dashboard is built from: column well, card, pill, progress ring. */
 
 const MARKERS = {
   blue: "bg-mark-blue",
