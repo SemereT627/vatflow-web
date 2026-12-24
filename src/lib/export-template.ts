@@ -1,6 +1,6 @@
 export type TemplateColumn = { header: string; field: string };
 
-/** Every field buildRow() in the export route can populate — the only valid `field` values for a template column. */
+/** Every field buildRow() in lib/journal.ts can populate — the only valid `field` values for a template column. */
 export const AVAILABLE_FIELDS: { field: string; label: string }[] = [
   { field: "vat_category", label: "VAT category (G/S)" },
   { field: "calendar_type", label: "Calendar type" },

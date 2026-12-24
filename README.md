@@ -19,7 +19,7 @@ sellers record sales offline in the field and sync them here.
 - **Products** — catalog with per-unit pricing, active/inactive status, and custom units
   of measure.
 - **Sellers** (admin) — manage seller accounts for the shop.
-- **Reports** (admin) — generate the Ministry's monthly VAT export template.
+- **Reports** (admin) — preview every month's VAT journal on screen and download it as XLSX.
 - **Auth** — Supabase-backed sessions, auto sign-out after 30 minutes of inactivity (with a 2-minute on-screen warning;
   skipped for 30 days when "Keep me signed in on this device" is ticked at the code step), and
   required two-step sign-in (authenticator app / TOTP) on the web: `/login` asks for the code

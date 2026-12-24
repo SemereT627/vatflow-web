@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Download, Package, ReceiptText } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { loadSales } from "@/lib/dashboard-server";
 import { oldestPendingSales, pendingReviewCount } from "@/lib/review";
 import { ethiopianMonthName, ethiopianMonthRange, gregorianToEthiopian } from "@/lib/ethiopian";
 import { addisTodayIso, formatMoney, formatNumber } from "@/lib/utils";
@@ -19,30 +20,8 @@ import {
   signedPct,
   summarize,
   weekSpans,
-  type DashboardSale,
   type RangeDays,
 } from "@/lib/dashboard";
-
-const PAGE = 1000; // PostgREST returns at most 1000 rows per request.
-
-async function loadSales(shopId: string, since: string): Promise<DashboardSale[]> {
-  const supabase = await createClient();
-  const rows: DashboardSale[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
-      .from("sales")
-      .select("id, sale_date, items:sale_items(description, total_value, vat, value_after_vat)")
-      .eq("shop_id", shopId)
-      .is("voided_at", null)
-      .gte("sale_date", since)
-      .order("sale_date")
-      .order("id")
-      .range(from, from + PAGE - 1);
-    if (error) throw new Error("Could not load sales for the dashboard.");
-    rows.push(...((data ?? []) as DashboardSale[]));
-    if (!data || data.length < PAGE) return rows;
-  }
-}
 
 const share = (part: number, whole: number) => (whole ? (part / whole) * 100 : 0);
 const etb = (value: number) => `${compactNumber(value)} ETB`;
@@ -218,7 +197,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
             return (
               <li key={m.key} className={`${cardClass} flex flex-1 flex-col justify-center px-3 py-2.5`}>
                 <div className="flex items-center justify-between gap-2">
-                  <Link href={`/sales?period=${m.key}`} className="truncate text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-brand-strong">
+                  <Link href={`/admin/reports?month=${m.key}`} className="truncate text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-brand-strong">
                     {m.title}
                   </Link>
                   <span className="flex flex-none items-center gap-1">
