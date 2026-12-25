@@ -31,8 +31,8 @@ export default async function SalesPage({
   let countQuery = supabase.from("sales").select("id", { count: "exact", head: true }).eq("shop_id", session.shop.id);
   let rowsQuery = supabase.from("sales").select(SALE_ROW_COLUMNS).eq("shop_id", session.shop.id);
   if (review !== "all") {
-    countQuery = countQuery.eq("review_status", review);
-    rowsQuery = rowsQuery.eq("review_status", review);
+    countQuery = countQuery.eq("review_status", review).is("voided_at", null);
+    rowsQuery = rowsQuery.eq("review_status", review).is("voided_at", null);
   }
   if (range) {
     countQuery = countQuery.gte("sale_date", range.start).lte("sale_date", range.end);

@@ -129,7 +129,7 @@ function filteredSales(shopId: string, columns: string, filters: SalesFilters, h
     .from("sales")
     .select(columns, head ? { count: "exact", head: true } : undefined)
     .eq("shop_id", shopId);
-  if (review !== "all") query = query.eq("review_status", review);
+  if (review !== "all") query = query.eq("review_status", review).is("voided_at", null); // a voided receipt needs no review
   const range = periodRange(period);
   if (range) query = query.gte("sale_date", range.start).lte("sale_date", range.end);
   if (series === "machine") query = query.like("vat_receipt_number", MACHINE_PATTERN);
@@ -228,6 +228,7 @@ export async function fetchReviewCounts(shopId: string): Promise<{ pending: numb
         .select("id", { count: "exact", head: true })
         .eq("shop_id", shopId)
         .eq("review_status", status)
+        .is("voided_at", null)
     ).count ?? 0;
   const [pending, rejected] = await Promise.all([count("pending"), count("rejected")]);
   return { pending, rejected };
