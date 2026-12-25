@@ -8,7 +8,8 @@ export const pendingReviewCount = cache(async (shopId: string): Promise<number> 
     .from("sales")
     .select("id", { count: "exact", head: true })
     .eq("shop_id", shopId)
-    .eq("review_status", "pending");
+    .eq("review_status", "pending")
+    .is("voided_at", null);
   return count ?? 0;
 });
 
