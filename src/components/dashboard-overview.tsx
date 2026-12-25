@@ -72,7 +72,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
     loadSales(shopId, since),
     pendingReviewCount(shopId),
     supabase.from("products").select("id", { count: "exact", head: true }).eq("shop_id", shopId).eq("is_active", true),
-    oldestPendingSales(shopId, 3),
+    oldestPendingSales(shopId, 4),
   ]);
 
   const current = inSpan(all, start, today);
@@ -88,7 +88,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
   ];
 
   // Each view shows the latest 12 (or 14) spans and compares their total with the same number before.
-  const view = (key: string, label: string, spans: typeof months, shown: number, against: string): TrendView => {
+  const view = (key: string, label: string, unit: TrendView["unit"], spans: typeof months, shown: number, against: string): TrendView => {
     const bars = barsFor(all, spans);
     const shownBars = bars.slice(-shown);
     shownBars[0] = { ...shownBars[0], label: spans[spans.length - shown].fullLabel }; // first bar always names its month
@@ -99,6 +99,7 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
     return {
       key,
       label,
+      unit,
       bars: shownBars,
       total,
       change: comparable ? pctChange(total, before) : null,
@@ -106,9 +107,12 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
     };
   };
   const trend = [
-    view("daily", "Daily", days, 14, "previous 14 days"),
-    view("weekly", "Weekly", weeks, 12, "previous 12 weeks"),
-    view("monthly", "Monthly", months, 12, "previous 12 months"),
+    view("daily", "Daily", "day", days, 14, "previous 14 days"),
+    {
+      ...view("weekly", "Weekly", "week", weeks, 12, "previous 12 weeks"),
+      days: weeks.slice(-12).map((w) => barsFor(all, daySpans(w.end, 7)).map((day, i) => (addDays(w.start, i) <= today ? day : null))),
+    },
+    view("monthly", "Monthly", "month", months, 12, "previous 12 months"),
   ];
 
   const shares = productShares(current);
