@@ -11,8 +11,9 @@ import { MobileNav } from "@/components/mobile-nav";
 import { isOwner } from "@/lib/owner";
 
 /**
- * Desktop: shop card (account menu), search, page links, then collapsible
- * Reports and Apps groups; folds to an icon rail. Mobile: the drawer menu.
+ * Desktop: search, page links, collapsible Reports and Apps groups, and the
+ * shop card (account menu) pinned at the bottom; folds to an icon rail.
+ * Mobile: the drawer menu.
  */
 export async function Sidebar() {
   const session = await getCurrentProfile();
@@ -51,14 +52,8 @@ export async function Sidebar() {
       <MobileNav groups={groups} fullName={session.profile.full_name} role={session.profile.role} />
 
       <aside className="hidden w-60 flex-none transition-[width] duration-200 motion-reduce:transition-none rail:w-[62px] rail:overflow-x-hidden flex-col gap-4 overflow-y-auto p-3 md:sticky md:top-0 md:flex md:h-screen">
-        <UserMenu
-          shopName={session.shop.business_name}
-          fullName={session.profile.full_name}
-          role={session.profile.role}
-          email={session.email}
-        />
         <HeaderSearch />
-        <nav aria-label="Main" className="flex flex-col gap-4">
+        <nav aria-label="Main" className="-m-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3 rail:overflow-x-hidden">
           {groups.map((g) =>
             g.label ? (
               <Group key={g.label} label={g.label}>
@@ -87,6 +82,12 @@ export async function Sidebar() {
             </Group>
           )}
         </nav>
+        <UserMenu
+          shopName={session.shop.business_name}
+          fullName={session.profile.full_name}
+          role={session.profile.role}
+          email={session.email}
+        />
       </aside>
     </>
   );

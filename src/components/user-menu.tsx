@@ -83,7 +83,7 @@ export function UserMenu({
         </DropdownMenuTrigger>
       )}
       <DropdownMenuContent
-        side={shopName ? "bottom" : "top"}
+        side="top"
         align="start"
         className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-52"
       >
