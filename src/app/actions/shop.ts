@@ -9,6 +9,8 @@ export async function updateShop(input: {
   owner_name: string;
   tin: string | null;
   vat_rate: number;
+  mrc_number: string | null;
+  commodity_code: number | null;
 }) {
   const session = await getCurrentProfile();
   if (!session || session.profile.role !== "admin") {
@@ -26,6 +28,8 @@ export async function updateShop(input: {
       owner_name: input.owner_name,
       tin: input.tin || null,
       vat_rate: input.vat_rate,
+      mrc_number: input.mrc_number || null,
+      commodity_code: input.commodity_code,
     })
     .eq("id", session.shop.id);
   if (error) throw new Error(error.message);

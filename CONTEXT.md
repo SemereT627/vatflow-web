@@ -17,3 +17,13 @@ A line on a Sale, linked to a Product via `product_id`, but carrying its own `de
 **Backfill Import**:
 The same sale-recording form (see Sale Item), opened from a second "Import" entry point, for reconciling sales already made this month before VatFlow recorded them (e.g. from the machine's own paper/Excel report), so the current month's reporting is complete. Scoped to the current month only — not a historical data migration. No separate mechanism: manual Product picker, editable `description`/`unit_price` per row, required receipt number and date, optional MRC number — identical to normal Sale entry.
 _Avoid_: Historical import, data migration (this is not that — years of pre-VatFlow data are explicitly out of scope)
+
+**MRC**:
+The 10-character registration code of a VAT sales machine. The shop's own is in Shop settings and applies to every sale without one of its own; a Purchase carries its supplier's.
+_Avoid_: Machine Code (that is a product's number inside the machine)
+
+**Purchase**:
+A receipt a supplier issued to the shop, recorded by an admin: seller TIN, receipt number, date, MRC, amount before VAT and VAT. No item lines. Not linked to Products or stock.
+
+**TASS file**:
+A monthly `.xls` for the Ministry of Revenues' TASS site: one for sales with a buyer TIN, one for Purchases. Separate from the monthly journal. Formats live in `src/lib/tass.ts`; check them with `node scripts/check-tass.mjs`.

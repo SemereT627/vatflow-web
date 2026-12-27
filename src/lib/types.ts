@@ -4,6 +4,21 @@ export type Shop = {
   business_name: string;
   tin: string | null;
   vat_rate: number;
+  /** The shop's sales machine (10 characters), for the TASS sales file. */
+  mrc_number: string | null;
+  /** TASS commodity type, e.g. 98 = Construction Materials. */
+  commodity_code: number | null;
+};
+
+export type Purchase = {
+  id: string;
+  seller_tin: string;
+  seller_name: string | null;
+  receipt_number: string;
+  receipt_date: string; // ISO Gregorian date
+  mrc_number: string | null;
+  amount_before_vat: number;
+  vat: number;
 };
 
 export type Profile = {

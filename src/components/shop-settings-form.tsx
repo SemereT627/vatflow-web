@@ -9,6 +9,7 @@ import { updateShop } from "@/app/actions/shop";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { mrcField } from "@/lib/purchases";
 import type { Shop } from "@/lib/types";
 
 const schema = z.object({
@@ -22,6 +23,8 @@ const schema = z.object({
       const n = parseFloat(v);
       return !isNaN(n) && n >= 0 && n <= 100;
     }, "Enter a rate between 0 and 100."),
+  mrc_number: mrcField,
+  commodity_code: z.string().trim().regex(/^([1-9]\d{0,5})?$/, "Enter the number TASS shows, e.g. 98."),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -38,6 +41,8 @@ export function ShopSettingsForm({ shop }: { shop: Shop }) {
       owner_name: shop.owner_name,
       tin: shop.tin ?? "",
       vat_rate_percent: String(shop.vat_rate * 100),
+      mrc_number: shop.mrc_number ?? "",
+      commodity_code: String(shop.commodity_code ?? ""),
     },
   });
 
@@ -50,6 +55,8 @@ export function ShopSettingsForm({ shop }: { shop: Shop }) {
         owner_name: values.owner_name,
         tin: values.tin || null,
         vat_rate: parseFloat(values.vat_rate_percent) / 100,
+        mrc_number: values.mrc_number || null,
+        commodity_code: values.commodity_code ? Number(values.commodity_code) : null,
       });
       form.reset(values);
       setSaved(true);
@@ -127,6 +134,41 @@ export function ShopSettingsForm({ shop }: { shop: Shop }) {
         <p className="text-xs text-ink-soft">
           Applies to sales recorded from now on — receipts already saved keep the VAT rate they were
           calculated with.
+        </p>
+
+        <div className="grid grid-cols-2 items-start gap-4">
+          <FormField
+            control={form.control}
+            name="mrc_number"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Sales machine MRC</FormLabel>
+                <FormControl>
+                  <Input maxLength={10} {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="commodity_code"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>TASS commodity code</FormLabel>
+                <FormControl>
+                  <Input inputMode="numeric" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <p className="text-xs text-ink-soft">
+          Both go in the TASS sales file. The code is the number beside your commodity type in TASS, e.g. 98 for
+          Construction Materials.
         </p>
 
         {serverError && <p className="text-sm text-critical">{serverError}</p>}

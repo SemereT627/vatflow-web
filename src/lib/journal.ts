@@ -1,10 +1,11 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { compareReceiptNumbers } from "@/lib/sales-query";
+import { compareReceiptNumbers, type ReviewStatus } from "@/lib/sales-query";
 import { ethiopianMonthRange, formatEthiopianDate } from "@/lib/ethiopian";
 import type { TemplateColumn } from "@/lib/export-template";
 
-type SaleWithItems = {
+export type SaleWithItems = {
+  review_status: ReviewStatus;
   vat_category: string;
   type_of_sale: number;
   buyer_tin: string | null;
@@ -19,7 +20,7 @@ type SaleWithItems = {
     total_value: number;
     vat: number;
     value_after_vat: number;
-    units: { export_code: number; short_code: string } | null;
+    units: { export_code: number; short_code: string; label: string } | null;
   }[];
 };
 
@@ -48,8 +49,8 @@ export type JournalRow = ReturnType<typeof buildRow>;
 
 const PAGE = 1000; // PostgREST returns at most 1000 rows per request.
 
-/** One Ethiopian month's journal: a row per receipt line. The XLSX file and the on-screen preview both use it. */
-export async function loadJournalRows(shopId: string, year: number, month: number): Promise<JournalRow[]> {
+/** Every receipt of one Ethiopian month with its lines, voided ones left out. */
+export async function loadMonthSales(shopId: string, year: number, month: number): Promise<SaleWithItems[]> {
   const supabase = await createClient();
   const { start, end } = ethiopianMonthRange(year, month);
   const sales: SaleWithItems[] = [];
@@ -57,19 +58,24 @@ export async function loadJournalRows(shopId: string, year: number, month: numbe
     const { data, error } = await supabase
       .from("sales")
       .select(
-        "vat_category, type_of_sale, buyer_tin, buyer_name, sale_date, mrc_number, vat_receipt_number, sale_items(description, quantity, unit_price, total_value, vat, value_after_vat, units(export_code, short_code))",
+        "review_status, vat_category, type_of_sale, buyer_tin, buyer_name, sale_date, mrc_number, vat_receipt_number, sale_items(description, quantity, unit_price, total_value, vat, value_after_vat, units(export_code, short_code, label))",
       )
       .eq("shop_id", shopId)
       .is("voided_at", null)
       .gte("sale_date", start)
       .lte("sale_date", end)
       .order("id")
+      .order("id", { referencedTable: "sale_items" })
       .range(from, from + PAGE - 1);
     if (error) throw new Error(error.message);
     sales.push(...((data ?? []) as unknown as SaleWithItems[]));
-    if (!data || data.length < PAGE) break;
+    if (!data || data.length < PAGE) return sales;
   }
+}
 
+/** One Ethiopian month's journal: a row per receipt line. The XLSX file and the on-screen preview both use it. */
+export async function loadJournalRows(shopId: string, year: number, month: number): Promise<JournalRow[]> {
+  const sales = await loadMonthSales(shopId, year, month);
   // Whole month: machine receipts in number order, then handwritten ones in number order.
   return sales
     .sort((a, b) => compareReceiptNumbers(a.vat_receipt_number, b.vat_receipt_number))
