@@ -11,7 +11,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { isOwner } from "@/lib/owner";
 
 /**
- * Desktop: search, page links, collapsible Reports and Apps groups, and the
+ * Desktop: logo, search, page links, collapsible Reports and Apps groups, and the
  * shop card (account menu) pinned at the bottom; folds to an icon rail.
  * Mobile: the drawer menu.
  */
@@ -52,6 +52,14 @@ export async function Sidebar() {
       <MobileNav groups={groups} fullName={session.profile.full_name} role={session.profile.role} />
 
       <aside className="hidden w-60 flex-none transition-[width] duration-200 motion-reduce:transition-none rail:w-[62px] rail:overflow-x-hidden flex-col gap-4 overflow-y-auto p-3 md:sticky md:top-0 md:flex md:h-screen">
+        <div className="flex h-14 flex-none items-center gap-2.5 px-[3px]">
+          <span className="relative size-8 flex-none">
+            <Image src="/brand/logo-weave.png" alt="VatFlow" fill sizes="32px" className="object-contain" />
+          </span>
+          <span aria-hidden="true" className="font-heading text-base font-medium leading-none rail:hidden">
+            VatFlow
+          </span>
+        </div>
         <HeaderSearch />
         <nav aria-label="Main" className="-m-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3 rail:overflow-x-hidden">
           {groups.map((g) =>
