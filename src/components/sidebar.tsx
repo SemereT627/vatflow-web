@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Archive, ArrowUpRight, Ban, ChevronRight, FileText, House, Package, SlidersHorizontal, TrendingUp, Users } from "lucide-react";
+import { Archive, ArrowUpRight, Ban, ChevronRight, FileText, House, Landmark, Package, ShoppingCart, SlidersHorizontal, TrendingUp, Users } from "lucide-react";
 import { getCurrentProfile } from "@/lib/session";
 import { pendingReviewCount } from "@/lib/review";
 import { NavRows, type NavGroup } from "@/components/nav-links";
@@ -28,6 +28,7 @@ export async function Sidebar() {
           items: [
             { href: "/admin/dashboard", label: "Dashboard", icon: <House /> },
             { href: "/sales", label: "Sales", icon: <TrendingUp />, badge: pending },
+            { href: "/admin/purchases", label: "Purchases", icon: <ShoppingCart /> },
             { href: "/admin/products", label: "Products", icon: <Package /> },
             { href: "/admin/sellers", label: "Sellers", icon: <Users /> },
             { href: "/admin/settings", label: "Settings", icon: <SlidersHorizontal /> },
@@ -37,6 +38,7 @@ export async function Sidebar() {
           label: "Reports",
           items: [
             { href: "/admin/reports", label: "Monthly journal", icon: <FileText />, exact: true },
+            { href: "/admin/reports/tass", label: "TASS sales", icon: <Landmark /> },
             { href: "/admin/reports/voided", label: "Voided sales", icon: <Ban /> },
             ...(isOwner(session.email) ? [{ href: "/admin/backups", label: "Backups", icon: <Archive /> }] : []),
           ],
