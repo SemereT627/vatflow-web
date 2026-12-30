@@ -11,7 +11,7 @@ sellers record sales offline in the field and sync them here.
 ## Features
 
 - **Dashboard** — gross sales, sales before VAT, VAT collected and receipts issued over a chosen
-  range; a sales trend, receipts waiting for review, top products, and the latest monthly
+  range; this month's sales against its purchases; a sales trend, receipts waiting for review, top products, and the latest monthly
   journals to download as XLSX.
 - **Sales** — record, search, and paginate sales; view full receipt detail in a popover;
   edit buyer details and sale date after the fact (amounts/VAT category/receipt number

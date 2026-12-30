@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Download, Package, ReceiptText } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { loadSales } from "@/lib/dashboard-server";
+import { loadMonthPurchases } from "@/lib/purchases-server";
 import { oldestPendingSales, pendingReviewCount } from "@/lib/review";
 import { ethiopianMonthName, ethiopianMonthRange, gregorianToEthiopian } from "@/lib/ethiopian";
 import { addisTodayIso, formatMoney, formatNumber } from "@/lib/utils";
@@ -17,6 +18,7 @@ import {
   inSpan,
   pctChange,
   productShares,
+  salesTarget,
   signedPct,
   summarize,
   weekSpans,
@@ -55,6 +57,44 @@ function StatCard({ label, now, before, format, href, versus }: Stat & { versus:
   );
 }
 
+/** This month's sales with its approved purchases as the target. Only a comparison: nothing recorded depends on it. */
+function SalesTargetCard({ month, sales, purchases }: { month: string; sales: number; purchases: number }) {
+  const target = salesTarget(sales, purchases);
+  return (
+    <Link href="/admin/purchases" className={`${cardClass} ${cardLinkClass} px-4 py-3.5 sm:col-span-2 xl:col-span-4`}>
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-[13px] text-ink-soft">Sales target, {month}</span>
+        {target && <Pill tone={target.reached ? "green" : "grey"}>{target.reached ? "Target reached" : `${target.percent}%`}</Pill>}
+      </span>
+      {target ? (
+        <>
+          <span className="mt-1 block text-2xl font-medium tracking-tight tabular-nums">
+            {formatMoney(sales)} <span className="text-sm font-normal text-ink-soft">of {formatMoney(purchases)} ETB</span>
+          </span>
+          <span className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-raised" aria-hidden="true">
+            <span
+              className={`block h-full rounded-full ${target.reached ? "bg-mark-green" : "bg-brand"}`}
+              style={{ width: `${target.percent}%` }}
+            />
+          </span>
+          <span className="mt-2 block text-[11px] text-ink-faint">
+            {target.reached
+              ? target.left < 0
+                ? `Sold ${formatMoney(-target.left)} ETB more than you bought.`
+                : "Sold as much as you bought."
+              : `${formatMoney(target.left)} ETB more to sell to match what you bought.`}{" "}
+            Approved purchases, before VAT.
+          </span>
+        </>
+      ) : (
+        <span className="mt-1 block text-sm text-ink-soft">
+          No approved purchases this month yet. Add them to see how your sales compare.
+        </span>
+      )}
+    </Link>
+  );
+}
+
 const meta = "flex items-center gap-1 whitespace-nowrap [&_svg]:size-3 [&_svg]:flex-none";
 
 export async function DashboardOverview({ shopId, rangeDays }: { shopId: string; rangeDays: RangeDays }) {
@@ -67,12 +107,14 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
   const days = daySpans(today, 28);
   const since = [months[0].start, weeks[0].start, days[0].start, prevStart].sort()[0];
 
+  const ec = gregorianToEthiopian(today);
   const supabase = await createClient();
-  const [all, pending, { count: activeProducts }, oldestPending] = await Promise.all([
+  const [all, pending, { count: activeProducts }, oldestPending, purchases] = await Promise.all([
     loadSales(shopId, since),
     pendingReviewCount(shopId),
     supabase.from("products").select("id", { count: "exact", head: true }).eq("shop_id", shopId).eq("is_active", true),
     oldestPendingSales(shopId, 4),
+    loadMonthPurchases(shopId, ec.year, ec.month),
   ]);
 
   const current = inSpan(all, start, today);
@@ -119,7 +161,6 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
 
   // This Ethiopian month so far is compared with the same days of the month before
   // (Nehase stands in for Pagume, which is only 5–6 days long).
-  const ec = gregorianToEthiopian(today);
   const previousMonth = ec.month === 1 ? { year: ec.year - 1, month: 12 } : { year: ec.year, month: ec.month - 1 };
   const previousSpan = ethiopianMonthRange(previousMonth.year, previousMonth.month);
   const sameDays = summarize(
@@ -135,6 +176,12 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
       {stats.map((s) => (
         <StatCard key={s.label} {...s} versus={versus} />
       ))}
+
+      <SalesTargetCard
+        month={journal[0].title}
+        sales={journal[0].net}
+        purchases={purchases.reduce((sum, p) => sum + (p.status === "approved" ? p.amount_before_vat : 0), 0)}
+      />
 
       <Column label="Sales before VAT" marker="violet" className="sm:col-span-2 xl:col-span-3">
         <SalesTrend views={trend} initial="weekly" />

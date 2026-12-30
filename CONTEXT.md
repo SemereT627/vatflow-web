@@ -25,6 +25,9 @@ A Sale that reached VatFlow on a later day than its `sale_date`. One recorded by
 The 10-character registration code of a VAT sales machine. The shop's own is in Shop settings and applies to every sale without one of its own; a Purchase carries its supplier's.
 _Avoid_: Machine Code (that is a product's number inside the machine)
 
+**Sales target**:
+What the shop bought this Ethiopian month (approved Purchases, before VAT), shown on the dashboard beside what it sold. A comparison only: it never changes a Sale, the stock or a TASS file.
+
 **TASS file**:
 A monthly `.xls` for the Ministry of Revenues' TASS site: one for sales with a buyer TIN, one for Purchases. Separate from the monthly journal. Formats live in `src/lib/tass.ts`; check them with `node scripts/check-tass.mjs`.
 
