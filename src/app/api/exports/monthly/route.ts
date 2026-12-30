@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import ExcelJS from "exceljs";
 import { getCurrentProfile } from "@/lib/session";
-import { loadJournalColumns, loadJournalRows, type JournalRow } from "@/lib/journal";
+import { journalRows, loadJournalColumns, loadJournalSales, type JournalRow } from "@/lib/journal";
 import { journalTitle } from "@/lib/ethiopian";
 
 export async function GET(request: NextRequest) {
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
 
   let rows: JournalRow[];
   try {
-    rows = await loadJournalRows(session.shop.id, year, month);
+    rows = journalRows(await loadJournalSales(session.shop.id, year, month));
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 500 });
   }

@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { compareReceiptNumbers, type ReviewStatus } from "@/lib/sales-query";
-import { ethiopianMonthRange, formatEthiopianDate } from "@/lib/ethiopian";
+import { ethiopianMonthRange, formatEthiopianDate, gregorianToEthiopian } from "@/lib/ethiopian";
 import type { TemplateColumn } from "@/lib/export-template";
 
 export type SaleWithItems = {
@@ -73,13 +73,28 @@ export async function loadMonthSales(shopId: string, year: number, month: number
   }
 }
 
-/** One Ethiopian month's journal: a row per receipt line. The XLSX file and the on-screen preview both use it. */
-export async function loadJournalRows(shopId: string, year: number, month: number): Promise<JournalRow[]> {
+/** One Ethiopian month's receipts in journal order: machine ones by number, then handwritten ones by number. */
+export async function loadJournalSales(shopId: string, year: number, month: number): Promise<SaleWithItems[]> {
   const sales = await loadMonthSales(shopId, year, month);
-  // Whole month: machine receipts in number order, then handwritten ones in number order.
-  return sales
-    .sort((a, b) => compareReceiptNumbers(a.vat_receipt_number, b.vat_receipt_number))
-    .flatMap((sale) => sale.sale_items.map((item) => buildRow(sale, item)));
+  return sales.sort((a, b) => compareReceiptNumbers(a.vat_receipt_number, b.vat_receipt_number));
+}
+
+/** The journal's rows, one per receipt line. The XLSX file and the on-screen sheet both use it. */
+export const journalRows = (sales: SaleWithItems[]): JournalRow[] =>
+  sales.flatMap((sale) => sale.sale_items.map((item) => buildRow(sale, item)));
+
+/** The Ethiopian month of the shop's first sale; null before any sale. */
+export async function firstSaleMonth(shopId: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("sales")
+    .select("sale_date")
+    .eq("shop_id", shopId)
+    .is("voided_at", null)
+    .order("sale_date")
+    .limit(1);
+  if (error) throw new Error(error.message);
+  return data[0] ? gregorianToEthiopian(data[0].sale_date) : null;
 }
 
 /** The shop's own export columns, or the default ones. */

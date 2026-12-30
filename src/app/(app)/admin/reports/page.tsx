@@ -1,98 +1,105 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Ban } from "lucide-react";
+import { Download } from "lucide-react";
 import { getCurrentProfile } from "@/lib/session";
-import { loadSales } from "@/lib/dashboard-server";
-import { loadJournalColumns, loadJournalRows } from "@/lib/journal";
-import { ethiopianMonthSpans, inSpan, summarize } from "@/lib/dashboard";
+import { firstSaleMonth, journalRows, loadJournalColumns, loadJournalSales } from "@/lib/journal";
+import { pickMonth } from "@/lib/dashboard";
 import { gregorianToEthiopian, journalTitle } from "@/lib/ethiopian";
 import { addisTodayIso, formatMoney, formatNumber } from "@/lib/utils";
 import { ExportTemplateForm } from "@/components/export-template-form";
-import { JournalPreview } from "@/components/journal-preview";
-import { Pill, cardClass, cardLinkClass } from "@/components/board";
+import { JournalReceipts, JournalSheet } from "@/components/journal-preview";
+import { MonthSelect } from "@/components/month-select";
+import { Pill, cardClass } from "@/components/board";
+import { Button } from "@/components/ui/button";
 
-export default async function AdminReportsPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
+export default async function AdminReportsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ month?: string; view?: string }>;
+}) {
   const session = await getCurrentProfile();
   if (!session) redirect("/login");
   if (session.profile.role !== "admin") redirect("/sales");
 
-  // shortcut: reads every sale to total the months, move the totals into SQL once that gets slow
-  const sales = await loadSales(session.shop.id, "2000-01-01");
+  const { month: wanted, view } = await searchParams;
+  const asFile = view === "file";
   const today = addisTodayIso();
   const now = gregorianToEthiopian(today);
-  const first = gregorianToEthiopian(sales[0]?.sale_date ?? today);
+  const first = (await firstSaleMonth(session.shop.id)) ?? now;
   const count = Math.max((now.year - first.year) * 13 + now.month - first.month + 1, 1);
-  const months = ethiopianMonthSpans(today, count)
-    .map((m) => ({ ...m, ...summarize(inSpan(sales, m.start, m.end)) }))
-    .filter((m, i) => m.receipts > 0 || i === count - 1) // the current month shows even while it's empty
-    .reverse();
-  const most = Math.max(...months.map((m) => m.net), 1);
-
-  const wanted = (await searchParams).month;
-  const chosen = months.find((m) => m.key === wanted) ?? months[0];
-  const [year, month] = chosen.key.split("-").map(Number);
-  const [columns, rows] = await Promise.all([
+  const { months, chosen, year, month } = pickMonth(today, wanted, count);
+  const [columns, sales] = await Promise.all([
     loadJournalColumns(session.shop.id),
-    loadJournalRows(session.shop.id, year, month),
+    loadJournalSales(session.shop.id, year, month),
   ]);
+
+  const rows = journalRows(sales);
+  const sum = (field: "total_value" | "vat" | "value_after_vat") => rows.reduce((total, row) => total + row[field], 0);
+  const facts = [
+    { label: "Receipts", value: formatNumber(sales.length) },
+    { label: "Before VAT", value: formatMoney(sum("total_value")) },
+    { label: "VAT", value: formatMoney(sum("vat")) },
+    { label: "After VAT", value: formatMoney(sum("value_after_vat")) },
+  ];
+  const views = [
+    { label: "Receipts", href: `/admin/reports?month=${chosen.key}`, active: !asFile },
+    { label: "XLSX file", href: `/admin/reports?month=${chosen.key}&view=file`, active: asFile },
+  ];
 
   return (
     <div className="px-4 pt-2 pb-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-medium tracking-tight">Monthly journal</h1>
-          <p className="text-sm text-ink-soft">Pick a month to see its journal exactly as the XLSX file will have it.</p>
+          <p className="mt-0.5 text-sm text-ink-soft">
+            {asFile ? "The sheet exactly as it downloads, one row per item." : "Every receipt of the month with its items and VAT."}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href="/admin/reports/voided"
-            className="inline-flex items-center gap-2 h-9 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink-soft hover:bg-surface-2 hover:text-foreground"
-          >
-            <Ban className="h-3.5 w-3.5" />
-            Voided sales
-          </Link>
           <ExportTemplateForm columns={columns} />
+          <Button asChild>
+            <a href={`/api/exports/monthly?year=${year}&month=${month}`} title={`${journalTitle(session.shop.owner_name, month, year)}.xlsx`}>
+              <Download />
+              Download XLSX
+            </a>
+          </Button>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <nav aria-label="Journals" className="min-w-0">
-          <ul className="flex gap-2 overflow-x-auto lg:max-h-[80dvh] lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
-            {months.map((m, i) => (
-              <li key={m.key} className="w-52 flex-none lg:w-auto">
-                <Link
-                  href={`/admin/reports?month=${m.key}`}
-                  scroll={false}
-                  aria-current={m === chosen ? "page" : undefined}
-                  className={`${cardClass} ${cardLinkClass} block px-3 py-2.5 ${m === chosen ? "border-ink-faint bg-surface-2" : ""}`}
-                >
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium">{m.title}</span>
-                    {i === 0 && <Pill>So far</Pill>}
-                  </span>
-                  <span className="mt-2 block h-1.5" title={`${formatMoney(m.net)} ETB before VAT`}>
-                    <span className="block h-full rounded-r-[4px] bg-chart" style={{ width: `${(m.net / most) * 100}%` }} />
-                  </span>
-                  <span className="mt-2 flex justify-between gap-2 text-[11px] text-ink-soft tabular-nums">
-                    <span>
-                      {formatNumber(m.receipts)} receipt{m.receipts === 1 ? "" : "s"}
-                    </span>
-                    <span>VAT {formatMoney(m.vat)}</span>
-                  </span>
-                </Link>
-              </li>
+      <section aria-label={`${chosen.title} journal`} className={`${cardClass} mt-6`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+          <div className="flex items-center gap-2">
+            <MonthSelect value={chosen.key} months={months} />
+            {chosen === months[0] && <Pill>So far</Pill>}
+          </div>
+          <nav aria-label="Show journal as" className="flex gap-1 rounded-lg bg-background p-1">
+            {views.map((v) => (
+              <Link
+                key={v.label}
+                href={v.href}
+                scroll={false}
+                aria-current={v.active ? "true" : undefined}
+                className={`flex h-7 items-center rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand-strong ${
+                  v.active ? "bg-surface-2" : "text-ink-faint hover:text-foreground"
+                }`}
+              >
+                {v.label}
+              </Link>
             ))}
-          </ul>
-        </nav>
+          </nav>
+        </div>
 
-        <JournalPreview
-          title={journalTitle(session.shop.owner_name, month, year)}
-          href={`/api/exports/monthly?year=${year}&month=${month}`}
-          receipts={chosen.receipts}
-          columns={columns}
-          rows={rows}
-        />
-      </div>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-line px-4 py-4 sm:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-xs text-ink-faint">{f.label}</dt>
+              <dd className="mt-0.5 text-lg font-medium tabular-nums">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {asFile ? <JournalSheet columns={columns} rows={rows} /> : <JournalReceipts sales={sales} />}
+      </section>
     </div>
   );
 }

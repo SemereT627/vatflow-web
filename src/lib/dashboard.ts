@@ -135,9 +135,9 @@ export function ethiopianMonthSpans(today: string, count: number): Span[] {
   return spans;
 }
 
-/** Months for a picker, newest first, and the one a "YYYY-M" link asks for (else the current month). */
-export function pickMonth(today: string, wanted: string | undefined) {
-  const months = ethiopianMonthSpans(today, 26).reverse();
+/** The latest `count` months for a picker, newest first, and the one a "YYYY-M" link asks for (else the current month). */
+export function pickMonth(today: string, wanted: string | undefined, count = 26) {
+  const months = ethiopianMonthSpans(today, count).reverse();
   const chosen = months.find((m) => m.key === wanted) ?? months[0];
   const [year, month] = chosen.key.split("-").map(Number);
   return { months, chosen, year, month };

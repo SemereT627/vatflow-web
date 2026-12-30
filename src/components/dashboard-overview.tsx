@@ -131,16 +131,19 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
     .map((m) => ({ ...m, ...summarize(inSpan(all, m.start, m.end)), days: (Date.parse(m.end) - Date.parse(m.start)) / 86_400_000 + 1 }));
 
   return (
-    <div className="grid grid-cols-1 gap-3 px-4 pb-6 sm:grid-cols-2 md:px-8 xl:grid-cols-4">
-      {stats.map((s) => (
-        <StatCard key={s.label} {...s} versus={versus} />
-      ))}
+    // The side column keeps its width, so its cards never get squeezed; the chart takes what is left.
+    <div className="grid grid-cols-1 gap-3 px-4 pb-6 md:px-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:col-span-2 xl:grid-cols-4">
+        {stats.map((s) => (
+          <StatCard key={s.label} {...s} versus={versus} />
+        ))}
+      </div>
 
-      <Column label="Sales before VAT" marker="violet" className="sm:col-span-2 xl:col-span-3">
+      <Column label="Sales before VAT" marker="violet">
         <SalesTrend views={trend} initial="weekly" />
       </Column>
 
-      <Column label="Waiting for review" marker="orange" count={pending} className="sm:col-span-2 xl:col-span-1">
+      <Column label="Waiting for review" marker="orange" count={pending}>
         <PendingReceipts sales={oldestPending} total={pending} />
       </Column>
 
@@ -148,7 +151,6 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
         label="Top products"
         marker="violet"
         count={cur.products}
-        className="sm:col-span-2 xl:col-span-3"
         actions={
           <Link href="/admin/products" aria-label="Open products" title="Open products" className={iconButton}>
             <ArrowUpRight className="size-4" />
@@ -187,7 +189,6 @@ export async function DashboardOverview({ shopId, rangeDays }: { shopId: string;
       <Column
         label="Monthly journal"
         marker="green"
-        className="sm:col-span-2 xl:col-span-1"
         actions={
           <Link href="/admin/reports" aria-label="Open the monthly journal" title="Open the monthly journal" className={iconButton}>
             <ArrowUpRight className="size-4" />
