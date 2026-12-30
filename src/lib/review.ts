@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
-/** Mobile receipts waiting for an admin's review. Cached so the rail, header and dashboard share one query per request. */
+/** Receipts waiting for an admin's review. Cached so the rail, header and dashboard share one query per request. */
 export const pendingReviewCount = cache(async (shopId: string): Promise<number> => {
   const supabase = await createClient();
   const { count } = await supabase
@@ -17,6 +17,7 @@ export type PendingSale = {
   id: string;
   vat_receipt_number: string;
   sale_date: string;
+  created_at: string;
   buyer_name: string | null;
   client_id: string | null;
   profiles: { full_name: string | null } | null;
@@ -29,7 +30,7 @@ export async function oldestPendingSales(shopId: string, limit: number): Promise
   const { data, error } = await supabase
     .from("sales")
     .select(
-      "id, vat_receipt_number, sale_date, buyer_name, client_id, profiles!sales_seller_id_fkey(full_name), sale_items(description, value_after_vat)",
+      "id, vat_receipt_number, sale_date, created_at, buyer_name, client_id, profiles!sales_seller_id_fkey(full_name), sale_items(description, value_after_vat)",
     )
     .eq("shop_id", shopId)
     .eq("review_status", "pending")

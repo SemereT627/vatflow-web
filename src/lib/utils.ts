@@ -20,6 +20,13 @@ export function addisTodayIso(): string {
   return new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
+/** "3 days", when a receipt reached VatFlow that long after its own date (Addis time); null when it came the same day. */
+export function lateBy(saleDate: string, createdAt: string): string | null {
+  const arrived = new Date(new Date(createdAt).getTime() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const days = Math.round((Date.parse(arrived) - Date.parse(saleDate)) / 86_400_000);
+  return days > 0 ? `${days} day${days === 1 ? "" : "s"}` : null;
+}
+
 /** Formats an ISO date as a short Gregorian label, e.g. "2026-10-30" -> "Oct 30, 2026". */
 export function formatGregorianDate(iso: string): string {
   return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", {

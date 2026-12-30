@@ -14,7 +14,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
  */
 
 /** Parents before children, so a restore can insert in this order. */
-const BACKUP_TABLES = ["shops", "profiles", "units", "products", "export_templates", "sales", "sale_items", "purchases"] as const;
+const BACKUP_TABLES = ["shops", "profiles", "units", "products", "export_templates", "sales", "sale_items", "purchases", "purchase_items", "stock_adjustments", "name_decisions"] as const;
 
 const RETENTION_DAYS = 30;
 const PAGE = 1000; // PostgREST's default row cap per request

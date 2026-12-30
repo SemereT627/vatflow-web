@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 import { approveSale, rejectSale } from "@/app/actions/sales";
 import { Button } from "@/components/ui/button";
 import { formatEthiopianDate } from "@/lib/ethiopian";
-import { formatMoney } from "@/lib/utils";
+import { formatMoney, lateBy } from "@/lib/utils";
 import { SALES_QUERY_PREFIX, fetchSaleDetail, saleDetailKey } from "@/lib/sales-query";
 import {
   Dialog,
@@ -35,6 +35,7 @@ export function SaleDetailDialog({
   });
 
   const sale = detail.data;
+  const late = sale ? lateBy(sale.sale_date, sale.created_at) : null;
   const totalAfterVat =
     sale?.sale_items.reduce((sum, item) => sum + item.value_after_vat, 0) ?? 0;
   const totalVat =
@@ -78,6 +79,11 @@ export function SaleDetailDialog({
                 <span className="font-medium text-critical">Sent back to the seller: </span>
                 {sale.review_note}
               </div>
+            )}
+            {late && sale.review_status === "pending" && (
+              <p className="rounded-lg bg-warn-bg px-3 py-2.5 text-sm">
+                This receipt arrived {late} after its date. Check the date on the paper receipt before approving.
+              </p>
             )}
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm [&>div]:min-w-0">
               <Field
@@ -152,7 +158,7 @@ export function SaleDetailDialog({
             </div>
 
             {isAdmin && sale.review_status === "pending" && !sale.voided_at && (
-              <ReviewPanel saleId={sale.id} onDone={() => onOpenChange(false)} />
+              <ReviewPanel saleId={sale.id} isMobile={!!sale.client_id} onDone={() => onOpenChange(false)} />
             )}
           </div>
         )}
@@ -174,9 +180,11 @@ function Field({ label, value }: { label: string; value: string }) {
 
 /**
  * Approve a seller's mobile receipt, or send it back with a note the seller
- * sees in the app. The admin reviews the lines above before deciding.
+ * sees in the app. The admin reviews the lines above before deciding. A web
+ * receipt is only here because stock was short; it can't be sent back, since
+ * fixing and resubmitting exists only in the mobile app.
  */
-function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void }) {
+function ReviewPanel({ saleId, isMobile, onDone }: { saleId: string; isMobile: boolean; onDone: () => void }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [rejecting, setRejecting] = useState(false);
@@ -188,8 +196,13 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
     setPending(kind);
     setError(null);
     try {
-      if (kind === "approve") await approveSale(saleId);
-      else await rejectSale(saleId, note);
+      if (kind === "approve") {
+        const result = await approveSale(saleId);
+        if (result.error) {
+          setError(result.error);
+          return;
+        }
+      } else await rejectSale(saleId, note);
       queryClient.invalidateQueries({ queryKey: SALES_QUERY_PREFIX });
       router.refresh();
       onDone();
@@ -203,7 +216,9 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
   return (
     <div className="space-y-3 rounded-lg border border-line bg-background p-3">
       <p className="text-sm text-ink-soft">
-        Recorded on VatFlow Mobile. Check the buyer and lines match the issued receipt.
+        {isMobile
+          ? "Recorded on VatFlow Mobile. Check the buyer and lines match the issued receipt."
+          : "Recorded on the website and held because it is dated an earlier day, is short on stock, or uses a different unit. Check it against the paper receipt, fix the date or stock if needed, then approve. If the sale is wrong, void it."}
       </p>
       {rejecting && (
         <div className="space-y-1.5">
@@ -240,9 +255,11 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
           </>
         ) : (
           <>
-            <Button type="button" variant="outline" disabled={!!pending} onClick={() => setRejecting(true)}>
-              Reject
-            </Button>
+            {isMobile && (
+              <Button type="button" variant="outline" disabled={!!pending} onClick={() => setRejecting(true)}>
+                Reject
+              </Button>
+            )}
             <Button type="button" disabled={!!pending} onClick={() => run("approve")}>
               {pending === "approve" && <Loader2 className="h-4 w-4 animate-spin" />}
               Approve

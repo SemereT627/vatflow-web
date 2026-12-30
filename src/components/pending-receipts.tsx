@@ -6,7 +6,7 @@ import { CalendarDays, Package, UsersRound, Wallet } from "lucide-react";
 import type { PendingSale } from "@/lib/review";
 import { MACHINE_PATTERN } from "@/lib/sales-query";
 import { formatEthiopianDate } from "@/lib/ethiopian";
-import { formatGregorianDate, formatMoney, formatNumber } from "@/lib/utils";
+import { formatGregorianDate, formatMoney, formatNumber, lateBy } from "@/lib/utils";
 import { SaleDetailDialog } from "@/components/sale-detail-dialog";
 import { CardHead, Pill, cardClass, cardLinkClass, footButton } from "@/components/board";
 
@@ -40,6 +40,7 @@ export function PendingReceipts({ sales, total }: { sales: PendingSale[]; total:
 function ReceiptCard({ sale, onOpen }: { sale: PendingSale; onOpen: () => void }) {
   const items = sale.sale_items;
   const total = items.reduce((sum, i) => sum + i.value_after_vat, 0);
+  const late = lateBy(sale.sale_date, sale.created_at);
   const handwritten = sale.vat_receipt_number.length !== MACHINE_PATTERN.length;
 
   return (
@@ -56,11 +57,12 @@ function ReceiptCard({ sale, onOpen }: { sale: PendingSale; onOpen: () => void }
           {items[0]?.description ?? "No items"}
           {items.length > 1 && <span className="text-ink-soft"> +{items.length - 1} more</span>}
         </span>
-        <span className="mt-2.5 flex items-center gap-1.5">
+        <span className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <UsersRound className="size-3.5 flex-none text-ink-faint" aria-hidden="true" />
           <Pill>{sale.profiles?.full_name ?? "Unknown seller"}</Pill>
           <Pill tone={sale.client_id ? "blue" : "violet"}>{sale.client_id ? "Mobile" : "Web"}</Pill>
           {handwritten && <Pill tone="orange">Handwritten</Pill>}
+          {late && <Pill tone="orange" title="How long after its date the receipt reached VatFlow">{late} late</Pill>}
         </span>
         <span className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-soft tabular-nums [&_svg]:size-3 [&_svg]:flex-none [&_svg]:text-ink-faint">
           <span className="flex items-center gap-1" title={`${items.length} line${items.length === 1 ? "" : "s"}`}>

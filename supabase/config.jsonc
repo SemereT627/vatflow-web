@@ -1,0 +1,15 @@
+{
+  // Local test database only (see "Try it locally" in README.md). The live project doesn't read this.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "vatflow",
+  "db": {
+    "major_version": 17,
+    // schema.sql already contains every migration.
+    "migrations": { "enabled": false },
+    "seed": { "enabled": true, "sql_paths": ["./schema.sql"] }
+  },
+  "auth": {
+    "site_url": "http://localhost:3100",
+    "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+  }
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Archive, ArrowUpRight, Ban, ChevronRight, FileText, House, Landmark, Package, ShoppingCart, SlidersHorizontal, TrendingUp, Users } from "lucide-react";
+import { Archive, ArrowUpRight, Ban, ChevronRight, FileText, House, Landmark, Package, ShoppingCart, SlidersHorizontal, SpellCheck, TrendingUp, Users, Warehouse } from "lucide-react";
 import { getCurrentProfile } from "@/lib/session";
 import { pendingReviewCount } from "@/lib/review";
 import { NavRows, type NavGroup } from "@/components/nav-links";
@@ -44,6 +44,8 @@ export async function Sidebar() {
           label: "Shop",
           items: [
             { href: "/admin/products", label: "Products", icon: <Package /> },
+            { href: "/admin/stock", label: "Stock", icon: <Warehouse /> },
+            { href: "/admin/names", label: "Item names", icon: <SpellCheck /> },
             { href: "/admin/sellers", label: "Sellers", icon: <Users /> },
             { href: "/admin/settings", label: "Settings", icon: <SlidersHorizontal /> },
             ...(isOwner(session.email) ? [{ href: "/admin/backups", label: "Backups", icon: <Archive /> }] : []),

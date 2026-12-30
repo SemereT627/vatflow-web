@@ -62,6 +62,16 @@ export function pctChange(current: number, previous: number): number | null {
   return previous ? ((current - previous) / previous) * 100 : null;
 }
 
+/**
+ * A month's sales against what the shop bought in it, both before VAT. Null with
+ * nothing bought. `percent` stops at 100 and rounds down, so 100 always means the target is reached.
+ */
+export function salesTarget(sales: number, purchases: number) {
+  if (purchases <= 0) return null;
+  const left = Math.round((purchases - sales) * 100) / 100; // to the cent: sums of decimals drift
+  return { reached: left <= 0, left, percent: left <= 0 ? 100 : Math.floor((sales / purchases) * 100) };
+}
+
 /** 8 -> "+8%", -4.25 -> "-4.3%". */
 export const signedPct = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(1).replace(/\.0$/, "")}%`;
 

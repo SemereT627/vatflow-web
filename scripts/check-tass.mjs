@@ -73,7 +73,10 @@ const input = {
   mrc_number: "abc0000001", amount_before_vat: "100", vat: "",
 };
 assert.equal(purchaseSchema.parse(input).mrc_number, "ABC0000001");
-for (const bad of [{ seller_tin: "12345678" }, { receipt_date: "2099-01-01" }, { mrc_number: "ABC1" }, { amount_before_vat: "0" }, { amount_before_vat: "1e99" }, { vat: "-1" }]) {
+for (const bad of [{ seller_tin: "12345678" }, { receipt_date: "2099-01-01" }, { mrc_number: "ABC1" }, { amount_before_vat: "" }, { amount_before_vat: "0" }, { amount_before_vat: "1e99" }, { vat: "-1" }]) {
   assert.equal(purchaseSchema.safeParse({ ...input, ...bad }).success, false, JSON.stringify(bad));
 }
+const item = { product_id: null, description: "Glue", quantity: 1, unit_cost: 5 };
+assert.equal(purchaseSchema.safeParse({ ...input, amount_before_vat: "", items: [item] }).success, true); // worked out from the items
+assert.equal(purchaseSchema.safeParse({ ...input, items: [{ ...item, quantity: NaN }] }).success, false);
 console.log("TASS files OK");

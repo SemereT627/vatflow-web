@@ -34,6 +34,8 @@ export type SaleableProduct = {
   unit_price_before_vat: number;
   unit_of_measure: string;
   unit_short_code: string;
+  /** What can still be sold, or null when the item's stock isn't tracked. */
+  available: number | null;
 };
 
 type Line = NewSaleItemInput & { key: string; unit_label: string };
@@ -76,6 +78,13 @@ export function SaleForm({
     resolver: zodResolver(schema),
     defaultValues: { receiptNumber: "", saleDate: addisTodayIso(), buyerName: "", buyerTin: "", mrcNumber: "" },
   });
+
+  const selected = products.find((p) => p.id === selectedProductId);
+  // Lines already on this receipt use up the same stock.
+  const remaining =
+    selected && selected.available !== null
+      ? selected.available - lines.reduce((sum, l) => (l.product_id === selected.id ? sum + l.quantity : sum), 0)
+      : null;
 
   const totals = useMemo(() => {
     return lines.reduce(
@@ -270,6 +279,12 @@ export function SaleForm({
                     Add
                   </Button>
                 </div>
+              )}
+              {selected && remaining !== null && (
+                <p className={`mt-2 text-xs ${parseFloat(quantity) > remaining ? "font-medium text-warn" : "text-ink-soft"}`}>
+                  {Math.max(0, remaining).toLocaleString("en-US", { maximumFractionDigits: 3 })} {selected.unit_short_code} available.
+                  {parseFloat(quantity) > remaining && " You can still save this sale; an admin will need to review it."}
+                </p>
               )}
               {lineError && <p className="mt-2 text-xs font-medium text-critical">{lineError}</p>}
 

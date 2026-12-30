@@ -76,6 +76,9 @@ export async function deleteProduct(productId: string) {
   }
 
   const { error } = await supabase.from("products").delete().eq("id", productId).eq("shop_id", session.shop.id);
+  if (error?.code === "23503") {
+    throw new Error("This product has purchases or stock corrections — deactivate it instead of deleting.");
+  }
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin/products");
@@ -93,6 +96,7 @@ export async function setProductActive(productId: string, isActive: boolean) {
     .update({ is_active: isActive })
     .eq("id", productId)
     .eq("shop_id", session.shop.id);
+  if (error?.code === "23514") throw new Error("This product was joined into another one, so it stays inactive.");
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin/products");
