@@ -88,15 +88,15 @@ export function RangeSelect() {
 
 const CRUMBS: Record<string, string[]> = {
   "/admin/dashboard": ["Dashboard", "Overview"],
-  "/sales": ["Sales"],
-  "/admin/products": ["Products"],
-  "/admin/purchases": ["Purchases"],
-  "/admin/sellers": ["Sellers"],
-  "/admin/settings": ["Shop settings"],
+  "/sales": ["Records", "Sales"],
+  "/admin/products": ["Shop", "Products"],
+  "/admin/purchases": ["Records", "Purchases"],
+  "/admin/sellers": ["Shop", "Sellers"],
+  "/admin/settings": ["Shop", "Settings"],
   "/admin/reports": ["Reports", "Monthly journal"],
   "/admin/reports/tass": ["Reports", "TASS sales"],
-  "/admin/reports/voided": ["Reports", "Voided sales"],
-  "/admin/backups": ["Reports", "Backups"],
+  "/admin/reports/voided": ["Records", "Voided sales"],
+  "/admin/backups": ["Shop", "Backups"],
   "/profile": ["Profile"],
 };
 
@@ -104,7 +104,8 @@ const CRUMBS: Record<string, string[]> = {
 export function Breadcrumb({ home }: { home: string }) {
   const pathname = usePathname();
   const params = useSearchParams();
-  const crumbs = CRUMBS[pathname] ?? [];
+  // Sellers have no sidebar groups, so they get the page name alone.
+  const crumbs = (CRUMBS[pathname] ?? []).slice(home === "/sales" ? -1 : 0);
 
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">
