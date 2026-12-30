@@ -33,7 +33,11 @@ create policy "admins read own shop name_decisions" on name_decisions
 
 -- Set on a duplicate product that was joined into another one. Phones may still
 -- send the old id, so its sales are redirected rather than refused.
-alter table products add column merged_into uuid references products(id);
+-- The shop is part of the key, so a product can't point into another shop.
+alter table products add constraint products_shop_id_id_key unique (shop_id, id);
+alter table products add column merged_into uuid;
+alter table products add constraint products_merged_into_fkey
+  foreign key (shop_id, merged_into) references products (shop_id, id);
 alter table products add constraint products_merged_inactive check (merged_into is null or not is_active);
 
 -- Runs before create_sale checks stock, so a known misspelling can't skip the check.
@@ -43,7 +47,13 @@ declare
 begin
   if new.product_id is not null then
     -- key share: waits for a merge in progress and then sees its result.
-    select coalesce(merged_into, id) into v_id from products where id = new.product_id for key share;
+    select coalesce(p.merged_into, p.id) into v_id
+    from products p join sales s on s.shop_id = p.shop_id
+    where p.id = new.product_id and s.id = new.sale_id
+    for key share of p;
+    if not found then
+      raise exception 'Unknown product.';
+    end if;
   else
     select p.id into v_id
     from sales s

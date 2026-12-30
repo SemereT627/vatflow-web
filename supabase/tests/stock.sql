@@ -253,6 +253,8 @@ begin
   s2 := pg_temp.line('N10', 'Cemant');
   perform pg_temp.eq('receipt keeps its printed name', (select description from sale_items where sale_id = s2), 'Cemant');
   perform pg_temp.fails('reactivate merged', 'update products set is_active = true where id = pg_temp.id(''b5'')', '%products_merged_inactive%');
+  perform pg_temp.fails('merge into another shop', 'update products set merged_into = pg_temp.id(''b3'') where id = pg_temp.id(''b5'')', '%products_merged_into_fkey%');
+  perform pg_temp.fails('line with another shop''s product', format('insert into sale_items (sale_id, product_id, description, unit_of_measure, quantity, unit_price, total_value, vat, value_after_vat) values (%L, pg_temp.id(''b3''), ''x'', pg_temp.kg(), 1, 1, 1, 0, 1)', s2), '%Unknown product%');
   perform pg_temp.fails('merge twice', 'select merge_products(pg_temp.id(''b4''), pg_temp.id(''b5''))', '%Unknown product%');
 
   perform pg_temp.sign_in(pg_temp.id('0c'));
