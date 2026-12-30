@@ -11,7 +11,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { isOwner } from "@/lib/owner";
 
 /**
- * Desktop: logo, search, page links, collapsible Reports and Apps groups, and the
+ * Desktop: logo, search, page links in collapsible groups, and the
  * shop card (account menu) pinned at the bottom; folds to an icon rail.
  * Mobile: the drawer menu.
  */
@@ -24,17 +24,13 @@ export async function Sidebar() {
 
   const groups: NavGroup[] = isAdmin
     ? [
+        { label: null, items: [{ href: "/admin/dashboard", label: "Dashboard", icon: <House /> }] },
         {
-          label: null,
+          label: "Records",
           items: [
-            { href: "/admin/dashboard", label: "Dashboard", icon: <House /> },
             { href: "/sales", label: "Sales", icon: <TrendingUp />, badge: pending },
             { href: "/admin/purchases", label: "Purchases", icon: <ShoppingCart /> },
-            { href: "/admin/products", label: "Products", icon: <Package /> },
-            { href: "/admin/stock", label: "Stock", icon: <Warehouse /> },
-            { href: "/admin/names", label: "Item names", icon: <SpellCheck /> },
-            { href: "/admin/sellers", label: "Sellers", icon: <Users /> },
-            { href: "/admin/settings", label: "Settings", icon: <SlidersHorizontal /> },
+            { href: "/admin/reports/voided", label: "Voided sales", icon: <Ban /> },
           ],
         },
         {
@@ -42,7 +38,16 @@ export async function Sidebar() {
           items: [
             { href: "/admin/reports", label: "Monthly journal", icon: <FileText />, exact: true },
             { href: "/admin/reports/tass", label: "TASS sales", icon: <Landmark /> },
-            { href: "/admin/reports/voided", label: "Voided sales", icon: <Ban /> },
+          ],
+        },
+        {
+          label: "Shop",
+          items: [
+            { href: "/admin/products", label: "Products", icon: <Package /> },
+            { href: "/admin/stock", label: "Stock", icon: <Warehouse /> },
+            { href: "/admin/names", label: "Item names", icon: <SpellCheck /> },
+            { href: "/admin/sellers", label: "Sellers", icon: <Users /> },
+            { href: "/admin/settings", label: "Settings", icon: <SlidersHorizontal /> },
             ...(isOwner(session.email) ? [{ href: "/admin/backups", label: "Backups", icon: <Archive /> }] : []),
           ],
         },
