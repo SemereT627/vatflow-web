@@ -47,6 +47,7 @@ export type SaleDetail = {
   id: string;
   vat_receipt_number: string;
   sale_date: string;
+  created_at: string;
   buyer_name: string | null;
   buyer_tin: string | null;
   mrc_number: string | null;
@@ -91,7 +92,7 @@ export async function fetchSaleDetail(saleId: string): Promise<SaleDetail> {
   const { data, error } = await supabase
     .from("sales")
     .select(
-      "id, vat_receipt_number, sale_date, buyer_name, buyer_tin, mrc_number, vat_category, client_id, voided_at, voided_reason, review_status, review_note, reviewed_at, profiles!sales_seller_id_fkey(full_name), sale_items(id, description, quantity, unit_price, total_value, vat, value_after_vat, units(short_code))",
+      "id, vat_receipt_number, sale_date, created_at, buyer_name, buyer_tin, mrc_number, vat_category, client_id, voided_at, voided_reason, review_status, review_note, reviewed_at, profiles!sales_seller_id_fkey(full_name), sale_items(id, description, quantity, unit_price, total_value, vat, value_after_vat, units(short_code))",
     )
     .eq("id", saleId)
     .single();

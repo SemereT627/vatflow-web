@@ -18,6 +18,9 @@ A line on a Sale, linked to a Product via `product_id`, but carrying its own `de
 The same sale-recording form (see Sale Item), opened from a second "Import" entry point, for reconciling sales already made this month before VatFlow recorded them (e.g. from the machine's own paper/Excel report), so the current month's reporting is complete. Scoped to the current month only — not a historical data migration. No separate mechanism: manual Product picker, editable `description`/`unit_price` per row, required receipt number and date, optional MRC number — identical to normal Sale entry.
 _Avoid_: Historical import, data migration (this is not that — years of pre-VatFlow data are explicitly out of scope)
 
+**Late receipt**:
+A Sale that reached VatFlow on a later day than its `sale_date`. One recorded by a seller always waits for an admin, on the web too, and is marked with how late it came. An admin's own needs no approval.
+
 **MRC**:
 The 10-character registration code of a VAT sales machine. The shop's own is in Shop settings and applies to every sale without one of its own; a Purchase carries its supplier's.
 _Avoid_: Machine Code (that is a product's number inside the machine)

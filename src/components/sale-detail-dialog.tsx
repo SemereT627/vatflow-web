@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 import { approveSale, rejectSale } from "@/app/actions/sales";
 import { Button } from "@/components/ui/button";
 import { formatEthiopianDate } from "@/lib/ethiopian";
-import { formatMoney } from "@/lib/utils";
+import { formatMoney, lateBy } from "@/lib/utils";
 import { SALES_QUERY_PREFIX, fetchSaleDetail, saleDetailKey } from "@/lib/sales-query";
 import {
   Dialog,
@@ -35,6 +35,7 @@ export function SaleDetailDialog({
   });
 
   const sale = detail.data;
+  const late = sale ? lateBy(sale.sale_date, sale.created_at) : null;
   const totalAfterVat =
     sale?.sale_items.reduce((sum, item) => sum + item.value_after_vat, 0) ?? 0;
   const totalVat =
@@ -78,6 +79,11 @@ export function SaleDetailDialog({
                 <span className="font-medium text-critical">Sent back to the seller: </span>
                 {sale.review_note}
               </div>
+            )}
+            {late && sale.review_status === "pending" && (
+              <p className="rounded-lg bg-warn-bg px-3 py-2.5 text-sm">
+                This receipt arrived {late} after its date. Check the date on the paper receipt before approving.
+              </p>
             )}
             <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm [&>div]:min-w-0">
               <Field

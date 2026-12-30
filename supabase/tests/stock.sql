@@ -79,10 +79,13 @@ begin
   web2 := pg_temp.sell('W2', 'b1', 20);
   perform pg_temp.eq('short web sale is flagged', pg_temp.status(web2), 'pending');
   old1 := pg_temp.sell('W0', 'b1', 500, null, pg_temp.today() - 1);
-  perform pg_temp.eq('sale before tracking', pg_temp.status(old1), 'approved');
+  perform pg_temp.eq('seller''s late receipt waits', pg_temp.status(old1), 'pending');
   perform pg_temp.eq('old sale not counted', pg_temp.figures('b1'), '100/0/60/50/40/-10');
 
   perform pg_temp.sign_in(pg_temp.id('0a'));
+  update sales set review_status = 'approved' where id = old1;
+  perform pg_temp.eq('late receipt approved, not counted', pg_temp.figures('b1'), '100/0/60/50/40/-10');
+  perform pg_temp.eq('admin''s late receipt needs no approval', pg_temp.status(pg_temp.sell('W00', 'b1', 1, null, pg_temp.today() - 1)), 'approved');
   update sales set review_status = 'approved' where id = phone1;
   perform pg_temp.eq('phone sale approved', pg_temp.figures('b1'), '100/0/90/20/10/-10');
   perform pg_temp.fails('approve short sale', format('update sales set review_status = ''approved'' where id = %L', web2), '%Glue: 20 needed, 10 available%');

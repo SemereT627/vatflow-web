@@ -816,7 +816,10 @@ begin
 
   -- Short on stock: keep the receipt (it was already issued, so the VAT report
   -- needs it) but hold it for an admin. Phone receipts are pending already.
-  if stock_shortage(v_sale_id, p_sale_date, true) is not null then
+  -- So is a seller's receipt from an earlier day: usually just sent late, but the
+  -- date is typed by hand, and one before tracking began would skip the stock check.
+  if stock_shortage(v_sale_id, p_sale_date, true) is not null
+     or (v_profile.role <> 'admin' and p_sale_date < (now() at time zone 'Africa/Addis_Ababa')::date) then
     update sales set review_status = 'pending' where id = v_sale_id;
   end if;
 
