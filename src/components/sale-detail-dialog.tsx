@@ -152,7 +152,7 @@ export function SaleDetailDialog({
             </div>
 
             {isAdmin && sale.review_status === "pending" && !sale.voided_at && (
-              <ReviewPanel saleId={sale.id} onDone={() => onOpenChange(false)} />
+              <ReviewPanel saleId={sale.id} isMobile={!!sale.client_id} onDone={() => onOpenChange(false)} />
             )}
           </div>
         )}
@@ -174,9 +174,11 @@ function Field({ label, value }: { label: string; value: string }) {
 
 /**
  * Approve a seller's mobile receipt, or send it back with a note the seller
- * sees in the app. The admin reviews the lines above before deciding.
+ * sees in the app. The admin reviews the lines above before deciding. A web
+ * receipt is only here because stock was short; it can't be sent back, since
+ * fixing and resubmitting exists only in the mobile app.
  */
-function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void }) {
+function ReviewPanel({ saleId, isMobile, onDone }: { saleId: string; isMobile: boolean; onDone: () => void }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [rejecting, setRejecting] = useState(false);
@@ -188,8 +190,13 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
     setPending(kind);
     setError(null);
     try {
-      if (kind === "approve") await approveSale(saleId);
-      else await rejectSale(saleId, note);
+      if (kind === "approve") {
+        const result = await approveSale(saleId);
+        if (result.error) {
+          setError(result.error);
+          return;
+        }
+      } else await rejectSale(saleId, note);
       queryClient.invalidateQueries({ queryKey: SALES_QUERY_PREFIX });
       router.refresh();
       onDone();
@@ -203,7 +210,9 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
   return (
     <div className="space-y-3 rounded-lg border border-line bg-background p-3">
       <p className="text-sm text-ink-soft">
-        Recorded on VatFlow Mobile. Check the buyer and lines match the issued receipt.
+        {isMobile
+          ? "Recorded on VatFlow Mobile. Check the buyer and lines match the issued receipt."
+          : "Saved with more items than were in stock. Add the missing purchase or correct the stock, then approve. If the sale is wrong, void it."}
       </p>
       {rejecting && (
         <div className="space-y-1.5">
@@ -240,9 +249,11 @@ function ReviewPanel({ saleId, onDone }: { saleId: string; onDone: () => void })
           </>
         ) : (
           <>
-            <Button type="button" variant="outline" disabled={!!pending} onClick={() => setRejecting(true)}>
-              Reject
-            </Button>
+            {isMobile && (
+              <Button type="button" variant="outline" disabled={!!pending} onClick={() => setRejecting(true)}>
+                Reject
+              </Button>
+            )}
             <Button type="button" disabled={!!pending} onClick={() => run("approve")}>
               {pending === "approve" && <Loader2 className="h-4 w-4 animate-spin" />}
               Approve

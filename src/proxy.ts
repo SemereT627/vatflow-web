@@ -107,7 +107,7 @@ export const config = {
       // bearer token (see lib/supabase/route.ts), not the cookie session
       // this proxy checks, so redirecting them to /login would just hand
       // back HTML where the client expects JSON.
-      source: "/((?!_next/static|_next/image|favicon.ico|brand|api).*)",
+      source: "/((?!_next/static|_next/image|favicon.ico|brand|ocr/|api).*)",
       // Next.js prefetches every <Link> visible in the sidebar in the
       // background. Those requests carry this header and would otherwise
       // keep bumping last_activity forever, so a genuinely idle user (who

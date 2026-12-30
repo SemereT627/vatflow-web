@@ -19,6 +19,18 @@ export type Purchase = {
   mrc_number: string | null;
   amount_before_vat: number;
   vat: number;
+  prices_include_vat: boolean; // about unit_cost below
+  status: "pending" | "approved" | "rejected";
+  review_note: string | null;
+  /** Empty for a receipt recorded only for its VAT. */
+  purchase_items: {
+    id: string;
+    product_id: string | null;
+    description: string;
+    quantity: number;
+    unit_cost: number;
+    products: { name: string; units: { short_code: string } | null } | null;
+  }[];
 };
 
 export type Profile = {
@@ -93,4 +105,27 @@ export type NewSaleInput = {
   mrc_number: string | null;
   vat_receipt_number: string;
   items: NewSaleItemInput[];
+};
+
+/** One row of the product_stock() database function. */
+export type ProductStock = {
+  product_id: string;
+  name: string;
+  unit: string;
+  stock_from: string;
+  bought: number;
+  adjusted: number;
+  sold: number;
+  waiting: number;
+  left_quantity: number;
+  available: number;
+};
+
+/** One row of the unmatched_names() database function. */
+export type UnmatchedName = {
+  name: string;
+  unit_id: string | null; // null for purchases, which have no unit until matched
+  unit: string | null;
+  on_purchases: number;
+  on_sales: number;
 };

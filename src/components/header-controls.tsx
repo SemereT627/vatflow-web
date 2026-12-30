@@ -91,6 +91,8 @@ const CRUMBS: Record<string, string[]> = {
   "/sales": ["Sales"],
   "/admin/products": ["Products"],
   "/admin/purchases": ["Purchases"],
+  "/admin/stock": ["Stock"],
+  "/admin/names": ["Item names"],
   "/admin/sellers": ["Sellers"],
   "/admin/settings": ["Shop settings"],
   "/admin/reports": ["Reports", "Monthly journal"],

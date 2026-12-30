@@ -73,11 +73,12 @@ export function salesDeclaration(sales: SaleWithItems[], shop: Pick<Shop, "mrc_n
   return { sheet, receipts: included.length, leftOut: [...leftOut].map(([reason, receipts]) => ({ reason, receipts })) };
 }
 
+/** Approved purchases only: a waiting or rejected one may still be wrong. */
 export function purchaseDeclaration(purchases: Purchase[]): TassSheet {
   return {
     name: "Sheet1",
     headers: PURCHASE_HEADERS,
-    rows: purchases.map((p) => [
+    rows: purchases.filter((p) => p.status === "approved").map((p) => [
       p.seller_tin,
       p.amount_before_vat,
       p.receipt_number,

@@ -155,16 +155,20 @@ async function reviewSale(saleId: string, status: "approved" | "rejected", note:
     .eq("shop_id", session.shop.id)
     .eq("review_status", "pending")
     .select("id");
+  // P0001 = the stock check (migration 0005). Returned, not thrown: production
+  // builds hide a thrown message, and the admin needs to know which item is short.
+  if (error?.code === "P0001") return { error: error.message };
   if (error) throw new Error(error.message);
   if (!data?.length) throw new Error("This receipt isn't waiting for review any more.");
 
   revalidatePath("/sales");
   revalidatePath("/admin/dashboard");
   revalidatePath("/", "layout");
+  return { error: null };
 }
 
 export async function approveSale(saleId: string) {
-  await reviewSale(saleId, "approved", null);
+  return reviewSale(saleId, "approved", null);
 }
 
 export async function rejectSale(saleId: string, note: string) {
