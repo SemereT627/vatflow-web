@@ -115,6 +115,16 @@ begin
   order by id
   for no key update;
 
+  -- Quantities are only comparable in the product's own unit: 5 cartons aren't 5 pieces.
+  select string_agg(distinct format('%s: sold in a different unit than its stock', p.name), '; ')
+  into v_message
+  from sale_items i join products p on p.id = i.product_id
+  where i.sale_id = p_sale_id and p.stock_from is not null and p_sale_date >= p.stock_from
+    and i.unit_of_measure <> p.unit_of_measure;
+  if v_message is not null then
+    return v_message;
+  end if;
+
   select string_agg(format('%s: %s needed, %s available', x.name, trim_scale(x.needed), trim_scale(x.have)), '; ' order by x.name)
   into v_message
   from (
@@ -243,7 +253,7 @@ begin
     new.review_status := 'pending';  -- restored, but short: hold it for review
     return new;
   end if;
-  raise exception 'Not enough stock. %. Add the missing purchase or correct the stock first.', v_short;
+  raise exception 'Not enough stock, or the wrong unit. %. Correct the stock, or send the receipt back.', v_short;
 end;
 $$ language plpgsql security definer set search_path = public;
 

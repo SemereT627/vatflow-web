@@ -255,6 +255,11 @@ begin
   perform pg_temp.fails('reactivate merged', 'update products set is_active = true where id = pg_temp.id(''b5'')', '%products_merged_inactive%');
   perform pg_temp.fails('merge into another shop', 'update products set merged_into = pg_temp.id(''b3'') where id = pg_temp.id(''b5'')', '%products_merged_into_fkey%');
   perform pg_temp.fails('line with another shop''s product', format('insert into sale_items (sale_id, product_id, description, unit_of_measure, quantity, unit_price, total_value, vat, value_after_vat) values (%L, pg_temp.id(''b3''), ''x'', pg_temp.kg(), 1, 1, 1, 0, 1)', s2), '%Unknown product%');
+  s1 := create_sale(null, 'G', 1::smallint, null, null, pg_temp.today(), null, 'U1',
+    jsonb_build_array(jsonb_build_object('product_id', pg_temp.id('b4'), 'description', 'x',
+      'unit_of_measure', (select id from units where short_code = 'GM' and shop_id is null), 'quantity', 1, 'unit_price', 1)));
+  perform pg_temp.eq('sale in another unit is held', pg_temp.status(s1), 'pending');
+  perform pg_temp.fails('and can''t be approved', format('update sales set review_status = ''approved'' where id = %L', s1), '%different unit%');
   perform pg_temp.fails('merge twice', 'select merge_products(pg_temp.id(''b4''), pg_temp.id(''b5''))', '%Unknown product%');
 
   perform pg_temp.sign_in(pg_temp.id('0c'));
