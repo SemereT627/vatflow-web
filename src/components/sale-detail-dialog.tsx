@@ -218,7 +218,7 @@ function ReviewPanel({ saleId, isMobile, onDone }: { saleId: string; isMobile: b
       <p className="text-sm text-ink-soft">
         {isMobile
           ? "Recorded on VatFlow Mobile. Check the buyer and lines match the issued receipt."
-          : "Saved with more items than were in stock. Add the missing purchase or correct the stock, then approve. If the sale is wrong, void it."}
+          : "Recorded on the website and held because it is dated an earlier day, is short on stock, or uses a different unit. Check it against the paper receipt, fix the date or stock if needed, then approve. If the sale is wrong, void it."}
       </p>
       {rejecting && (
         <div className="space-y-1.5">
