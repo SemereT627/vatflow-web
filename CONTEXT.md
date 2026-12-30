@@ -29,7 +29,7 @@ _Avoid_: Machine Code (that is a product's number inside the machine)
 A monthly `.xls` for the Ministry of Revenues' TASS site: one for sales with a buyer TIN, one for Purchases. Separate from the monthly journal. Formats live in `src/lib/tass.ts`; check them with `node scripts/check-tass.mjs`.
 
 **Purchase**:
-A receipt a supplier issued to the shop, recorded by an admin: seller TIN, receipt number, date, MRC, amount before VAT and VAT, and the items bought. With items it is pending until an admin approves it, or rejects it with a reason; only approved Purchases add stock and go in the TASS file. Without items it is only a VAT record: approved as it is, never in stock. Item costs are kept as printed, with a flag for whether they include VAT; the amount before VAT never includes it.
+A receipt a supplier issued to the shop, recorded by an admin: seller TIN, receipt number, date, MRC, amount before VAT and VAT, and the items bought. With items it is pending until an admin approves it, or rejects it with a reason; only approved Purchases add stock, but every one goes in the TASS file, so delete a wrong one. Without items it is only a VAT record: approved as it is, never in stock. Item costs are kept as printed, with a flag for whether they include VAT; the amount before VAT never includes it.
 _Avoid_: Import (that is Backfill Import, which records sales)
 
 **Tracked Product**:

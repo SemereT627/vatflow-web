@@ -61,12 +61,9 @@ assert.equal(sales.ws.B5.v, "ABC0000001"); // the sale's own MRC wins
 
 const purchases = open(
   purchaseDeclaration([
-    { seller_tin: "0012345678", amount_before_vat: 5000.25, receipt_number: "00002001", receipt_date: "2026-11-20", mrc_number: null, status: "approved" },
-    { seller_tin: "0012345678", amount_before_vat: 1, receipt_number: "00002002", receipt_date: "2026-11-20", mrc_number: null, status: "pending" },
-    { seller_tin: "0012345678", amount_before_vat: 1, receipt_number: "00002003", receipt_date: "2026-11-20", mrc_number: null, status: "rejected" },
+    { seller_tin: "0012345678", amount_before_vat: 5000.25, receipt_number: "00002001", receipt_date: "2026-11-20", mrc_number: null },
   ]),
 );
-assert.equal(purchases.ws.A3, undefined); // only approved ones
 assert.equal(purchases.ws.A2.v, "0012345678"); // text here
 assert.equal(purchases.ws.C2.v, "00002001");
 assert.equal(purchases.ws.D2.v, "11/03/2019");

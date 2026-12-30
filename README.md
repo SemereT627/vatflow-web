@@ -18,7 +18,7 @@ sellers record sales offline in the field and sync them here.
   stay locked once recorded — void and re-record to fix those); void/restore a sale.
 - **Products** — catalog with per-unit pricing, active/inactive status, and custom units
   of measure.
-- **Purchases** (admin) — supplier receipts by month, and the TASS file of the approved ones. With
+- **Purchases** (admin) — supplier receipts by month, and the TASS file of all of them. With
   items, a receipt is approved or rejected with a reason, and approving adds stock; without items
   it is only a VAT record. "Fill in from a photo" reads a receipt photo in the browser (tesseract.js, English
   and Amharic; nothing is uploaded or stored) and fills in the form for checking. The receipt

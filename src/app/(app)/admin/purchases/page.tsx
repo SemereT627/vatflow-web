@@ -22,18 +22,18 @@ export default async function AdminPurchasesPage({ searchParams }: { searchParam
     loadNameDecisions(session.shop.id),
   ]);
   const form: PurchaseFormContext = { products, decisions, shopTin: session.shop.tin, vatRate: session.shop.vat_rate };
-  // The totals are those of the TASS file, which takes approved receipts only.
-  const approved = purchases.filter((p) => p.status === "approved");
+  // The totals are those of the TASS file, which takes every receipt. Approval is only about stock.
   const waiting = purchases.filter((p) => p.status === "pending").length;
-  const beforeVat = approved.reduce((sum, p) => sum + p.amount_before_vat, 0);
-  const vat = approved.reduce((sum, p) => sum + p.vat, 0);
+  const rejected = purchases.filter((p) => p.status === "rejected").length;
+  const beforeVat = purchases.reduce((sum, p) => sum + p.amount_before_vat, 0);
+  const vat = purchases.reduce((sum, p) => sum + p.vat, 0);
 
   return (
     <div className="px-4 pt-2 pb-6 md:px-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-medium tracking-tight">Purchases</h1>
-          <p className="mt-0.5 text-sm text-ink-soft">Receipts from your suppliers. Approved ones add to stock and go in the file for TASS.</p>
+          <p className="mt-0.5 text-sm text-ink-soft">Receipts from your suppliers, and the file to upload to TASS. Approving one adds its items to stock.</p>
         </div>
         <AddPurchase {...form} />
       </div>
@@ -42,7 +42,7 @@ export default async function AdminPurchasesPage({ searchParams }: { searchParam
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-line px-4 py-3 text-xs text-ink-soft">
           <MonthSelect value={chosen.key} months={months} />
           <span>
-            {formatNumber(approved.length)} approved receipt{approved.length === 1 ? "" : "s"}
+            {formatNumber(purchases.length)} receipt{purchases.length === 1 ? "" : "s"}
           </span>
           <span>
             Before VAT <span className="num font-medium text-foreground">{formatMoney(beforeVat)} ETB</span>
@@ -50,8 +50,11 @@ export default async function AdminPurchasesPage({ searchParams }: { searchParam
           <span>
             VAT <span className="num font-medium text-foreground">{formatMoney(vat)} ETB</span>
           </span>
-          {waiting > 0 && <span className="font-medium text-warn">{formatNumber(waiting)} waiting for approval, not in the file</span>}
-          {approved.length > 0 && (
+          {waiting > 0 && <span className="font-medium text-warn">{formatNumber(waiting)} waiting for approval, not in stock yet</span>}
+          {rejected > 0 && (
+            <span className="font-medium text-critical">{formatNumber(rejected)} rejected but still in the TASS file: fix or delete</span>
+          )}
+          {purchases.length > 0 && (
             <Button asChild className="sm:ml-auto">
               <a href={`/api/exports/tass?kind=purchases&year=${year}&month=${month}`}>
                 <Download />
